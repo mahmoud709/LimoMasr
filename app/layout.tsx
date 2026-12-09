@@ -28,7 +28,6 @@ export const metadata: Metadata = {
 import Script from "next/script";
 import { cookies } from "next/headers";
 import { GoogleAdsEvents } from "@/components/GoogleAdsEvents";
-import { GOOGLE_ADS_ID } from "@/lib/gtag";
 
 const ga4Id = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA4_ID || "")
   ? process.env.NEXT_PUBLIC_GA4_ID : undefined;
@@ -46,21 +45,23 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={dir} className={`${cairo.variable} ${outfit.variable} h-full antialiased bg-[#F9F8F6] overflow-x-hidden`}>
       <head>
-        {/* Google Ads (gtag.js) */}
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
-          strategy="lazyOnload"
-        />
-        <Script id="google-ads-tag" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            window.gtag = gtag;
-            gtag('js', new Date());
-            gtag('config', '${GOOGLE_ADS_ID}');
-            ${ga4Id ? `gtag('config', '${ga4Id}');` : ""}
-          `}
-        </Script>
+        {ga4Id && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
+              strategy="lazyOnload"
+            />
+            <Script id="google-analytics-tag" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){window.dataLayer.push(arguments);}
+                window.gtag = gtag;
+                gtag('js', new Date());
+                gtag('config', '${ga4Id}');
+              `}
+            </Script>
+          </>
+        )}
       </head>
       <body className="min-h-full flex flex-col font-cairo bg-[#F9F8F6] text-[#111111] selection:bg-[#B88A44]/30 selection:text-black overflow-x-hidden">
         <div className="noise-overlay"></div>

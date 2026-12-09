@@ -38,7 +38,7 @@
     "id": "car-1789409205819-1",
     "slug": "ميتسوبيشي-إكسباندر",
     "categoryName": "ميتسوبيشي إكسباندر",
-    "vehicleType": "ٍSUV",
+    "vehicleType": "SUV",
     "subtitle": "",
     "models": [],
     "year": "2026",
@@ -55,7 +55,7 @@
     "translations": {
       "ar": {
         "categoryName": "ميتسوبيشي إكسباندر",
-        "vehicleType": "ٍSUV",
+        "vehicleType": "SUV",
         "subtitle": "",
         "tag": "عائلية مميزة",
         "notes": "مساحة داخلية رحبة تتسع لـ 7 ركاب مع راحة فائقة"
@@ -272,7 +272,7 @@
       },
       "en": {
         "categoryName": "Mercedes-Benz G-CLass",
-        "vehicleType": "Luxury SUV",
+        "vehicleType": "SUV",
         "subtitle": "",
         "tag": "",
         "notes": "Peerless off-road capability combined with uncompromising executive luxury"

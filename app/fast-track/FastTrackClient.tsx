@@ -93,7 +93,7 @@ export function FastTrackClient({
 
                 {/* Price Row */}
                 <div className="pt-4 border-t border-[#1a2b3c]/5 flex items-baseline justify-between">
-                  <span className="text-3xl font-black text-[#d0a755]">
+                  <span className="text-3xl font-black text-[#8a6b1f]">
                     {formatCurrency(item.price, item.currency, locale, currency, exchangeRate)}
                   </span>
                   <span className="text-xs font-bold text-[#1a2b3c]/40">

@@ -23,8 +23,18 @@ export function CarsClient({ cars, locale, currency, exchangeRate }: { cars: Car
   // Derive vehicle types for backward compatibility and robust grouping
   const processedCars = useMemo(() => {
     return cars.map(c => {
-      let typeId = c.vehicleType?.trim();
-      let typeName = c.translations?.[locale]?.vehicleType || c.vehicleType;
+      const localizedType = c.translations?.[locale]?.vehicleType || c.vehicleType;
+      let typeId = localizedType
+        ?.normalize("NFKC")
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .trim()
+        .toLowerCase();
+      let typeName = localizedType;
+
+      if (typeId?.includes("suv")) {
+        typeId = "suv";
+        typeName = locale === "en" ? "SUV" : "سيارات عائلية (SUV)";
+      }
       
       if (!typeId) {
         const text = (c.categoryName + " " + (c.subtitle || "")).toLowerCase();
@@ -149,7 +159,7 @@ export function CarsClient({ cars, locale, currency, exchangeRate }: { cars: Car
           <div className="flex flex-col w-full md:w-48 gap-1.5 shrink-0">
             <div className="flex justify-between items-center text-xs font-bold text-[#1a2b3c]">
               <span>{locale === "en" ? "Max Price" : "الحد الأقصى للسعر"}</span>
-              <span className="text-[#d0a755]">{formatCurrency(maxPrice, "USD", locale, currency, exchangeRate)}</span>
+              <span className="text-[#8a6b1f]">{formatCurrency(maxPrice, "USD", locale, currency, exchangeRate)}</span>
             </div>
             <input 
               type="range" 
