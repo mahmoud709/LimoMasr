@@ -54,7 +54,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<{ 
       <JsonLd nodes={organizationGraph()} />
       <main className="flex flex-col w-full overflow-hidden">
         {/* Exact Layout Hero Section */}
-        <section className="relative min-h-screen w-full flex items-center pt-16 md:pt-24 pb-32 md:pb-0 overflow-hidden">
+        <section className="relative min-h-screen w-full flex items-start md:items-center pt-16 md:pt-24 pb-32 md:pb-0 overflow-hidden">
           {/* Background Image Carousel */}
           <HeroCarousel images={settings.heroImages || (settings.heroImage ? [settings.heroImage] : [])} locale={locale} />
 
@@ -63,10 +63,10 @@ export default async function Home({ searchParams }: { searchParams?: Promise<{ 
               <p className="text-[#d0a755] font-bold tracking-widest text-sm md:text-base mb-3 md:mb-6 drop-shadow-md uppercase">
                 {t.hero.eyebrow}
               </p>
-              <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black text-white leading-[1.3] md:leading-[1.2] md:min-h-[2.4em] mb-4 md:mb-8 drop-shadow-lg">
+              <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black text-white leading-[1.3] md:leading-[1.2] max-[340px]:min-h-[3.9em] md:min-h-[2.4em] mb-4 md:mb-8 drop-shadow-lg">
                 {locale === "en" ? "Hotel, Limousine & Travel Services in Egypt" : "حجز فنادق وليموزين وخدمات سفر في مصر"}
               </h1>
-              <p className="text-white/90 text-sm md:text-xl leading-[1.6] md:leading-[1.8] mb-6 md:mb-8 max-w-xl font-medium drop-shadow-md">
+              <p className="text-white/90 text-sm md:text-xl leading-[1.6] md:leading-[1.8] min-h-[6.4em] md:min-h-0 mb-6 md:mb-8 max-w-xl font-medium drop-shadow-md">
                 {t.hero.text}
               </p>
 
