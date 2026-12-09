@@ -51,7 +51,7 @@ export default async function RootLayout({
               src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
               strategy="lazyOnload"
             />
-            <Script id="google-analytics-tag" strategy="afterInteractive">
+            <Script id="google-analytics-tag" strategy="lazyOnload">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){window.dataLayer.push(arguments);}
