@@ -23,12 +23,12 @@ Customers share trip details through the website or WhatsApp. The team checks av
 Availability, final price and included items must be confirmed with Limo Egypt before booking. A submitted enquiry is not itself proof of availability or a confirmed reservation.
 
 ## Main pages
-- Website: https://www.limo-egypt.com/ar
-- English: https://www.limo-egypt.com/en
-- Airport services: https://www.limo-egypt.com/ar/airports
-- Car with driver: https://www.limo-egypt.com/ar/car-with-driver
-- Cairo Airport: https://www.limo-egypt.com/ar/cairo-airport-transfer
-- Contact: https://www.limo-egypt.com/ar/contact
+- [Website](https://www.limo-egypt.com/ar)
+- [English](https://www.limo-egypt.com/en)
+- [Airport services](https://www.limo-egypt.com/ar/airports)
+- [Car with driver](https://www.limo-egypt.com/ar/car-with-driver)
+- [Cairo Airport](https://www.limo-egypt.com/ar/cairo-airport-transfer)
+- [Contact](https://www.limo-egypt.com/ar/contact)
 
 ## Customer care
 Use the website contact page or WhatsApp details shown on the service page. Do not invent prices, availability, inclusions or transfer details.
