@@ -21,8 +21,7 @@ export default async function AdminPage() {
   const cancelledCount = bookings.filter(b => b.status === "cancelled").length;
   const completedCount = bookings.filter(b => b.status === "completed").length;
 
-  const estimatedTotal = bookings.reduce((acc, b) => acc + (b.price || 3500), 0);
-  const formattedTotal = new Intl.NumberFormat("ar-EG").format(estimatedTotal);
+
 
   return (
     <div className="flex-1 p-6 md:p-10 lg:p-12 max-w-[1600px] mx-auto w-full space-y-8 animate-reveal-1">
@@ -125,10 +124,10 @@ export default async function AdminPage() {
               تقدير حقيقي
             </span>
           </div>
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">إجمالي القيمة التقديرية</p>
-          <p className="text-3xl font-black text-[#1a2b3c] tracking-tight">{formattedTotal} <span className="text-xs font-bold text-[#d0a755]">ج.م</span></p>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">القيمة الإجمالية</p>
+          <p className="text-3xl font-black text-[#1a2b3c] tracking-tight">غير متاح</p>
           <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span>يشمل كافة الخدمات المنفذة</span>
+            <span>تحتاج الأسعار والعملات إلى مراجعة</span>
           </div>
         </div>
       </div>

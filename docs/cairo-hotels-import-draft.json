@@ -1,0 +1,245 @@
+{
+  "note": "DRAFT ONLY: verify names and image licenses; no database import performed.",
+  "hotels": [
+    {
+      "id": "hotel-four-seasons-nile-plaza",
+      "name": "فور سيزونز نايل بلازا",
+      "city": "جاردن سيتي",
+      "rating": 0,
+      "price": 0,
+      "image": "",
+      "features": [],
+      "status": "available",
+      "translations": {
+        "ar": {
+          "name": "فور سيزونز نايل بلازا",
+          "city": "جاردن سيتي"
+        },
+        "en": {
+          "name": "Four Seasons Hotel Cairo at Nile Plaza",
+          "city": "Garden City"
+        }
+      }
+    },
+    {
+      "id": "hotel-nile-ritz-carlton",
+      "name": "ذا نايل ريتز كارلتون",
+      "city": "وسط القاهرة",
+      "rating": 0,
+      "price": 0,
+      "image": "",
+      "features": [],
+      "status": "available",
+      "translations": {
+        "ar": {
+          "name": "ذا نايل ريتز كارلتون",
+          "city": "وسط القاهرة"
+        },
+        "en": {
+          "name": "The Nile Ritz-Carlton Cairo",
+          "city": "Downtown Cairo"
+        }
+      }
+    },
+    {
+      "id": "hotel-st-regis-cairo",
+      "name": "سانت ريجيس القاهرة",
+      "city": "القاهرة",
+      "rating": 0,
+      "price": 0,
+      "image": "",
+      "features": [],
+      "status": "available",
+      "translations": {
+        "ar": {
+          "name": "سانت ريجيس القاهرة",
+          "city": "القاهرة"
+        },
+        "en": {
+          "name": "The St. Regis Cairo",
+          "city": "Cairo"
+        }
+      }
+    },
+    {
+      "id": "hotel-kempinski-nile",
+      "name": "كمبنسكي النيل القاهرة",
+      "city": "جاردن سيتي",
+      "rating": 0,
+      "price": 0,
+      "image": "",
+      "features": [],
+      "status": "available",
+      "translations": {
+        "ar": {
+          "name": "كمبنسكي النيل القاهرة",
+          "city": "جاردن سيتي"
+        },
+        "en": {
+          "name": "Kempinski Nile Hotel Cairo",
+          "city": "Garden City"
+        }
+      }
+    },
+    {
+      "id": "hotel-sofitel-el-gezirah",
+      "name": "سوفيتيل القاهرة النيل الجزيرة",
+      "city": "الجزيرة",
+      "rating": 0,
+      "price": 0,
+      "image": "",
+      "features": [],
+      "status": "available",
+      "translations": {
+        "ar": {
+          "name": "سوفيتيل القاهرة النيل الجزيرة",
+          "city": "الجزيرة"
+        },
+        "en": {
+          "name": "Sofitel Cairo Nile El Gezirah",
+          "city": "Gezira"
+        }
+      }
+    },
+    {
+      "id": "hotel-fairmont-nile-city",
+      "name": "فيرمونت نايل سيتي",
+      "city": "القاهرة",
+      "rating": 0,
+      "price": 0,
+      "image": "",
+      "features": [],
+      "status": "available",
+      "translations": {
+        "ar": {
+          "name": "فيرمونت نايل سيتي",
+          "city": "القاهرة"
+        },
+        "en": {
+          "name": "Fairmont Nile City",
+          "city": "Cairo"
+        }
+      }
+    },
+    {
+      "id": "hotel-conrad-cairo",
+      "name": "كونراد القاهرة",
+      "city": "القاهرة",
+      "rating": 0,
+      "price": 0,
+      "image": "",
+      "features": [],
+      "status": "available",
+      "translations": {
+        "ar": {
+          "name": "كونراد القاهرة",
+          "city": "القاهرة"
+        },
+        "en": {
+          "name": "Conrad Cairo",
+          "city": "Cairo"
+        }
+      }
+    },
+    {
+      "id": "hotel-sheraton-cairo",
+      "name": "شيراتون القاهرة",
+      "city": "الجيزة",
+      "rating": 0,
+      "price": 0,
+      "image": "",
+      "features": [],
+      "status": "available",
+      "translations": {
+        "ar": {
+          "name": "شيراتون القاهرة",
+          "city": "الجيزة"
+        },
+        "en": {
+          "name": "Sheraton Cairo Hotel & Casino",
+          "city": "Giza"
+        }
+      }
+    },
+    {
+      "id": "hotel-cairo-marriott",
+      "name": "ماريوت القاهرة",
+      "city": "الزمالك",
+      "rating": 0,
+      "price": 0,
+      "image": "",
+      "features": [],
+      "status": "available",
+      "translations": {
+        "ar": {
+          "name": "ماريوت القاهرة",
+          "city": "الزمالك"
+        },
+        "en": {
+          "name": "Cairo Marriott Hotel & Omar Khayyam Casino",
+          "city": "Zamalek"
+        }
+      }
+    },
+    {
+      "id": "hotel-semiramis-intercontinental",
+      "name": "سميراميس إنتركونتيننتال القاهرة",
+      "city": "القاهرة",
+      "rating": 0,
+      "price": 0,
+      "image": "",
+      "features": [],
+      "status": "available",
+      "translations": {
+        "ar": {
+          "name": "سميراميس إنتركونتيننتال القاهرة",
+          "city": "القاهرة"
+        },
+        "en": {
+          "name": "InterContinental Cairo Semiramis",
+          "city": "Cairo"
+        }
+      }
+    },
+    {
+      "id": "hotel-hilton-nile-maadi",
+      "name": "هيلتون القاهرة نايل المعادي",
+      "city": "المعادي",
+      "rating": 0,
+      "price": 0,
+      "image": "",
+      "features": [],
+      "status": "available",
+      "translations": {
+        "ar": {
+          "name": "هيلتون القاهرة نايل المعادي",
+          "city": "المعادي"
+        },
+        "en": {
+          "name": "Hilton Cairo Nile Maadi",
+          "city": "Maadi"
+        }
+      }
+    },
+    {
+      "id": "hotel-hilton-zamalek",
+      "name": "هيلتون القاهرة الزمالك",
+      "city": "الزمالك",
+      "rating": 0,
+      "price": 0,
+      "image": "",
+      "features": [],
+      "status": "available",
+      "translations": {
+        "ar": {
+          "name": "هيلتون القاهرة الزمالك",
+          "city": "الزمالك"
+        },
+        "en": {
+          "name": "Hilton Cairo Zamalek Residences",
+          "city": "Zamalek"
+        }
+      }
+    }
+  ]
+}

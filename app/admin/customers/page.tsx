@@ -46,7 +46,7 @@ export default async function CustomersPage() {
     if (b.status === "cancelled") {
       customer.cancelledCount += 1;
     }
-    customer.totalSpent += (b.price || 3500);
+
   });
 
   const customersList = Array.from(customersMap.values());

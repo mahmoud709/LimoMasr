@@ -57,13 +57,13 @@ export function CustomersListClient({ customers }: { customers: CustomerSummary[
           let vipTier = { label: "عميل جديد", color: "bg-slate-100 text-slate-700 border-slate-200" };
           if (cancellationRate > 50 && c.bookingsCount >= 2) {
             vipTier = { label: "⚠️ إلغاء متكرر", color: "bg-rose-100 text-rose-800 border-rose-200" };
-          } else if (c.bookingsCount >= 4 || c.totalSpent >= 15000) {
+          } else if (c.bookingsCount >= 4) {
             vipTier = { label: "👑 عميل ذهبي VIP", color: "bg-[#d0a755]/20 text-[#1a2b3c] border-[#d0a755]" };
           } else if (c.bookingsCount >= 2) {
             vipTier = { label: "⭐️ عميل مميز", color: "bg-emerald-50 text-emerald-700 border-emerald-200" };
           }
 
-          const formattedSpent = new Intl.NumberFormat("ar-EG").format(c.totalSpent);
+
 
           return (
             <div key={c.cleanPhone} className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:shadow-xl hover:border-[#d0a755]/30 transition-all duration-300 flex flex-col justify-between space-y-5 group">
@@ -90,7 +90,7 @@ export function CustomersListClient({ customers }: { customers: CustomerSummary[
                   </div>
                   <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
                     <span className="text-[10px] font-bold text-slate-400 block">إجمالي الإنفاق</span>
-                    <span className="text-lg font-black text-[#1a2b3c]">{formattedSpent} <span className="text-[10px] text-[#d0a755]">ج.م</span></span>
+                    <span className="text-lg font-black text-[#1a2b3c]">غير متاح</span>
                   </div>
                 </div>
 

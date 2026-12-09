@@ -10,6 +10,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 const nextConfig: NextConfig = {
   experimental: {
     inlineCss: true,
+    agentUpgrade: "security",
   },
   outputFileTracingIncludes: {
     "/**": ["./data/**/*"],

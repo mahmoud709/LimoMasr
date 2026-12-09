@@ -6,7 +6,8 @@ type WebSite = { "@type": "WebSite"; "@id": string; name: string; url: string; p
 type BreadcrumbList = { "@type": "BreadcrumbList"; itemListElement: { "@type": "ListItem"; position: number; name: string; item: string }[] };
 type Service = { "@type": "Service"; "@id": string; name: string; description: string; url: string; serviceType: string; provider: Organization };
 type BlogPosting = { "@type": "BlogPosting"; "@id": string; headline: string; description: string; url: string; mainEntityOfPage: string; inLanguage: string; publisher: Organization; image?: string; datePublished?: string };
-export type StructuredNode = Organization | WebSite | BreadcrumbList | Service | BlogPosting;
+type FAQPage = { "@type": "FAQPage"; "@id": string; mainEntity: { "@type": "Question"; name: string; acceptedAnswer: { "@type": "Answer"; text: string } }[] };
+export type StructuredNode = Organization | WebSite | BreadcrumbList | Service | BlogPosting | FAQPage;
 const publisher = { "@id": SITE_URL + "/#organization" };
 const organization: Organization = { "@type": "Organization", ...publisher, name: "Limo Egypt", url: SITE_URL };
 export function organizationGraph(): StructuredNode[] {
@@ -26,6 +27,18 @@ export function articleGraph(path: string, locale: Locale, article: { title: str
   const image = /^https?:\/\//.test(article.image) ? article.image : undefined;
   return [{ "@type": "BlogPosting", "@id": url + "#article", headline: article.title, description: article.excerpt, url, mainEntityOfPage: url, inLanguage: locale === "ar" ? "ar-EG" : "en", publisher: organization, ...(date ? { datePublished: date } : {}), ...(image ? { image } : {}) },
     breadcrumbs(locale, [{ path: "/blog", name: locale === "ar" ? "المدونة" : "Blog" }, { path, name: article.title }])];
+}
+export function faqGraph(path: string, locale: Locale, faqs: { question: string; answer: string }[]): FAQPage {
+  const url = localizedUrl(path, locale);
+  return {
+    "@type": "FAQPage",
+    "@id": url + "#faq",
+    mainEntity: faqs.map(faq => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
 }
 export function serializeStructuredData(nodes: StructuredNode[]) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");

@@ -6,13 +6,13 @@ import { airportServices, airportCopy, type AirportKey } from "@/lib/airport-ser
 import { getSiteSettings } from "@/lib/data";
 import { seoLocale, type SeoProps } from "@/lib/seo";
 import { withLang } from "@/lib/i18n";
-import { serviceGraph } from "@/lib/structured-data";
+import { faqGraph, serviceGraph } from "@/lib/structured-data";
 export async function AirportTransferPage({ airportKey, ...props }: SeoProps & { airportKey: AirportKey }) {
   const [locale, settings] = await Promise.all([seoLocale(props), getSiteSettings()]);
   const airport = airportServices[airportKey], copy = airportCopy(airportKey, locale);
   const en = locale === "en";
   return <PublicLayout settings={settings} locale={locale} whatsappType="car">
-    <JsonLd nodes={serviceGraph(airport.path, locale, copy.title, copy.intro, "Airport pickup and drop-off", [{ path: "/airports", name: en ? "Airports" : "المطارات" }])} />
+    <JsonLd nodes={[...serviceGraph(airport.path, locale, copy.title, copy.intro, "Airport pickup and drop-off", [{ path: "/airports", name: en ? "Airports" : "المطارات" }]), faqGraph(airport.path, locale, copy.faqs)]} />
     <main className="mx-auto max-w-7xl px-6 md:px-8 pt-32 pb-20">
       <nav aria-label={en ? "Breadcrumbs" : "مسار الصفحة"} className="flex flex-wrap gap-3 mb-8 text-sm">
         <Link href={withLang("/", locale)}>{en ? "Home" : "الرئيسية"}</Link><span aria-hidden="true">/</span>

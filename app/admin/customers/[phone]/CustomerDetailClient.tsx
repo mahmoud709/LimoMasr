@@ -40,14 +40,13 @@ export function CustomerDetailClient({
   const cancelledCount = bookings.filter(b => b.status === "cancelled").length;
   const cancellationRate = totalBookings > 0 ? Math.round((cancelledCount / totalBookings) * 100) : 0;
   
-  const totalSpent = bookings.reduce((sum, b) => sum + (b.price || 3500), 0);
-  const formattedSpent = new Intl.NumberFormat("ar-EG").format(totalSpent);
+
 
   // VIP Status
   let vipTier = { label: "عميل جديد", color: "bg-slate-100 text-slate-700 border-slate-200" };
   if (cancellationRate > 50 && totalBookings >= 2) {
     vipTier = { label: "⚠️ إلغاء متكرر", color: "bg-rose-100 text-rose-800 border-rose-200" };
-  } else if (totalBookings >= 4 || totalSpent >= 15000) {
+  } else if (totalBookings >= 4) {
     vipTier = { label: "👑 عميل ذهبي VIP", color: "bg-[#d0a755]/20 text-[#1a2b3c] border-[#d0a755]" };
   } else if (totalBookings >= 2) {
     vipTier = { label: "⭐️ عميل مميز", color: "bg-emerald-50 text-emerald-700 border-emerald-200" };
@@ -170,8 +169,8 @@ export function CustomerDetailClient({
 
         <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center">
           <span className="text-xs font-bold text-[#d0a755] block mb-1">إجمالي قيمة إنفاق العميل</span>
-          <span className="text-3xl font-black text-[#1a2b3c]">{formattedSpent}</span>
-          <span className="text-xs font-bold text-slate-400 block mt-2">جنيه مصري</span>
+          <span className="text-3xl font-black text-[#1a2b3c]">غير متاح</span>
+          <span className="text-xs font-bold text-slate-400 block mt-2">العملة وحالة الدفع تحتاجان مراجعة</span>
         </div>
       </div>
 
@@ -267,7 +266,7 @@ export function CustomerDetailClient({
                     </td>
                     <td className="px-6 py-4 text-slate-500 font-mono text-xs" dir="ltr">{b.date}</td>
                     <td className="px-6 py-4 font-bold text-[#1a2b3c]">
-                      {b.price ? `${new Intl.NumberFormat("ar-EG").format(b.price)} ج.م` : "3,500 ج.م"}
+                      {typeof b.price === "number" && b.price > 0 ? `${new Intl.NumberFormat("ar-EG").format(b.price)} (العملة تحتاج مراجعة)` : "السعر لم يُحدد"}
                     </td>
                     <td className="px-6 py-4">
                       <span className={`px-3.5 py-1.5 rounded-full text-[11px] font-black border ${s.bg} ${s.color} ${s.border} uppercase`}>

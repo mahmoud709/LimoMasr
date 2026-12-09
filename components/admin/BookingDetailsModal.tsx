@@ -320,31 +320,34 @@ export function BookingDetailsModal({
               </div>
             )}
 
+            {!(typeof booking.totalPrice === "number" && booking.totalPrice > 0) && !(typeof booking.price === "number" && booking.price > 0) && (
+              <div className="bg-[#F9F8F6] p-4 rounded-xl border border-black/5"><span className="text-xs font-bold text-slate-500">السعر لم يُحدد بعد</span></div>
+            )}
             {/* Total price (daily service) — shown prominently */}
-            {booking.totalPrice !== undefined && (
+            {typeof booking.totalPrice === "number" && booking.totalPrice > 0 && (
               <div className="col-span-2 sm:col-span-1 bg-[#1a2b3c] p-4 rounded-xl border border-[#d0a755]/20">
                 <span className="text-[11px] font-bold text-white/60 block mb-1 flex items-center gap-1">
                   <FiDollarSign className="w-3.5 h-3.5 text-[#d0a755]" /> السعر الإجمالي
                 </span>
                 <span className="text-base md:text-lg font-black text-[#d0a755]">
-                  {new Intl.NumberFormat("ar-EG").format(booking.totalPrice)} ج.م
+                  {new Intl.NumberFormat("ar-EG").format(booking.totalPrice)} (العملة تحتاج مراجعة)
                 </span>
-                {booking.price !== undefined && (
+                {typeof booking.price === "number" && booking.price > 0 && (
                   <span className="text-[10px] text-white/40 block mt-0.5">
-                    ({new Intl.NumberFormat("ar-EG").format(booking.price)} ج.م / يوم)
+                    ({new Intl.NumberFormat("ar-EG").format(booking.price)} (العملة تحتاج مراجعة) / يوم)
                   </span>
                 )}
               </div>
             )}
 
             {/* Regular price (non-daily) */}
-            {booking.price !== undefined && booking.totalPrice === undefined && (
+            {typeof booking.price === "number" && booking.price > 0 && !(typeof booking.totalPrice === "number" && booking.totalPrice > 0) && (
               <div className="bg-[#F9F8F6] p-4 rounded-xl border border-black/5">
                 <span className="text-[11px] font-bold text-slate-400 block mb-1 flex items-center gap-1">
                   <FiDollarSign className="w-3.5 h-3.5 text-[#d0a755]" /> القيمة المقدرة
                 </span>
                 <span className="text-xs md:text-sm font-black text-[#1a2b3c]">
-                  {new Intl.NumberFormat("ar-EG").format(booking.price)} ج.م
+                  {new Intl.NumberFormat("ar-EG").format(booking.price)} (العملة تحتاج مراجعة)
                 </span>
               </div>
             )}

@@ -42,14 +42,13 @@ export function CustomerProfileModal({
 
   const cancellationRate = totalBookings > 0 ? Math.round((cancelledCount / totalBookings) * 100) : 0;
   
-  const totalSpent = customerBookings.reduce((sum, b) => sum + (b.price || 3500), 0);
-  const formattedSpent = new Intl.NumberFormat("ar-EG").format(totalSpent);
+
 
   // VIP status calculation
   let vipTier = { label: "عميل جديد", color: "bg-slate-100 text-slate-700 border-slate-200" };
   if (cancellationRate > 50 && totalBookings >= 2) {
     vipTier = { label: "⚠️ إلغاء متكرر", color: "bg-rose-100 text-rose-800 border-rose-200" };
-  } else if (totalBookings >= 4 || totalSpent >= 15000) {
+  } else if (totalBookings >= 4) {
     vipTier = { label: "👑 عميل ذهبي VIP", color: "bg-[#d0a755]/20 text-[#1a2b3c] border-[#d0a755]" };
   } else if (totalBookings >= 2) {
     vipTier = { label: "⭐️ عميل مميز", color: "bg-emerald-50 text-emerald-700 border-emerald-200" };
@@ -149,8 +148,8 @@ export function CustomerProfileModal({
 
             <div className="bg-[#d0a755]/10 p-5 rounded-2xl border border-[#d0a755]/20 text-center">
               <span className="text-xs font-bold text-[#1a2b3c] block mb-1">إجمالي إنفاق العميل</span>
-              <span className="text-2xl font-black text-[#1a2b3c]">{formattedSpent}</span>
-              <span className="text-[11px] font-bold text-[#d0a755] block mt-1">ج.م قيمة إجمالية</span>
+              <span className="text-2xl font-black text-[#1a2b3c]">غير متاح</span>
+              <span className="text-[11px] font-bold text-[#d0a755] block mt-1">العملة وحالة الدفع تحتاجان مراجعة</span>
             </div>
           </div>
 
@@ -253,7 +252,7 @@ export function CustomerProfileModal({
                         </button>
                         <div className="text-left">
                           <span className="text-sm font-black text-[#1a2b3c] block">
-                            {b.price ? `${new Intl.NumberFormat("ar-EG").format(b.price)} ج.م` : "سعر تقديري 3,500 ج.م"}
+                            {typeof b.price === "number" && b.price > 0 ? `${new Intl.NumberFormat("ar-EG").format(b.price)} (العملة تحتاج مراجعة)` : "السعر لم يُحدد"}
                           </span>
                         </div>
                         <span className={`px-3.5 py-1.5 rounded-full text-[11px] font-black border ${s.bg} ${s.color} ${s.border} uppercase`}>

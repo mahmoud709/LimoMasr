@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/JsonLd";
-import { serviceGraph } from "@/lib/structured-data";
+import { faqGraph, serviceGraph } from "@/lib/structured-data";
 import Link from "next/link";
 import { serviceContent } from "@/lib/service-content";
 import { withLang } from "@/lib/i18n";
@@ -21,7 +21,7 @@ export function ServiceBookingGuide({ type, locale, settings }: { type: ServiceT
   const service = services.find(item => item.type === type)!;
   return (
     <section aria-labelledby={`guide-${type}`} className="mx-auto w-full max-w-7xl px-6 md:px-8 py-16 text-[#1a2b3c]">
-      <JsonLd nodes={serviceGraph(service.path, locale, content.title, content.intro, service.en)} />
+      <JsonLd nodes={[...serviceGraph(service.path, locale, content.title, content.intro, service.en), faqGraph(service.path, locale, content.faqs)]} />
       <h2 id={`guide-${type}`} className="text-2xl md:text-3xl font-black mb-5">{content.title}</h2>
       <p className="max-w-3xl leading-8 text-[#1a2b3c]/80">{content.intro}</p>
       <div className="mt-8 max-w-3xl">

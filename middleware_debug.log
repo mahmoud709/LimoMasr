@@ -14564,3 +14564,37 @@
 2026-11-09T12:49:33.135Z - INCOMING: /ar/admin/articles | isRewritten: false | hasLocaleParam: false
 2026-11-09T12:49:33.149Z - ADMIN PASSTHROUGH: /ar/admin/articles
 2026-11-09T12:49:33.166Z - REWRITE: /ar/admin/articles -> /admin/articles?__locale=ar
+2026-11-22T14:14:52.918Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:14:52.953Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:01.459Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:01.494Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:03.251Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:03.297Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:04.634Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:04.686Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:05.915Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:06.046Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:07.299Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:07.338Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:08.654Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:08.708Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:10.156Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:10.175Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:11.560Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:11.602Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:12.776Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:12.810Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:13.938Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:13.996Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:15.200Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:15.249Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:16.397Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:16.433Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:17.630Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:17.664Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:20.235Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:20.341Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:22.700Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:22.777Z - REWRITE: / -> /?__locale=ar
+2026-11-22T14:15:25.876Z - INCOMING: / | isRewritten: false | hasLocaleParam: false
+2026-11-22T14:15:25.906Z - REWRITE: / -> /?__locale=ar
