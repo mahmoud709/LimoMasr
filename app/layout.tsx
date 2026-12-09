@@ -5,7 +5,7 @@ import { Cairo, Outfit } from "next/font/google";
 import "./globals.css";
 
 const cairo = Cairo({
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   variable: "--font-cairo-loaded",
   display: "swap",
   preload: true,
