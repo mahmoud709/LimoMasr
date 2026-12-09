@@ -63,7 +63,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<{ 
               <p className="text-[#d0a755] font-bold tracking-widest text-sm md:text-base mb-3 md:mb-6 drop-shadow-md uppercase">
                 {t.hero.eyebrow}
               </p>
-              <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black text-white leading-[1.3] md:leading-[1.2] mb-4 md:mb-8 drop-shadow-lg">
+              <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black text-white leading-[1.3] md:leading-[1.2] md:min-h-[2.4em] mb-4 md:mb-8 drop-shadow-lg">
                 {locale === "en" ? "Hotel, Limousine & Travel Services in Egypt" : "حجز فنادق وليموزين وخدمات سفر في مصر"}
               </h1>
               <p className="text-white/90 text-sm md:text-xl leading-[1.6] md:leading-[1.8] mb-6 md:mb-8 max-w-xl font-medium drop-shadow-md">
