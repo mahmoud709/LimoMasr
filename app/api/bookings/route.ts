@@ -5,6 +5,7 @@ import type { Booking } from "@/lib/types";
 import { eventEmitter } from "@/lib/eventEmitter";
 import { requireAdminAuth } from "@/lib/admin-auth";
 import { normalizeBookingPhone } from "@/lib/booking-phone";
+import { sendTelegramBookingNotification } from "@/lib/telegram";
 
 export async function GET() {
   const unauth = await requireAdminAuth();
@@ -79,6 +80,11 @@ export async function POST(request: Request) {
 
   // Fire event to notify admin dashboard streams
   try { eventEmitter.emit("new_booking", booking); } catch { console.error("Booking notification failed."); }
+
+  // Telegram is an additional channel; a delivery failure must not undo a saved booking.
+  await sendTelegramBookingNotification(booking).catch(() => {
+    console.error("Telegram booking notification failed.");
+  });
 
   return NextResponse.json(booking, { status: 201 });
 }
