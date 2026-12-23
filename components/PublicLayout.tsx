@@ -29,6 +29,7 @@ const navItems = [
   ["hotelApartments", "/hotel-apartments"],
   ["flights", "/flights"],
   ["about", "/about"],
+  ["reviews", "/reviews"],
   ["contact", "/contact"],
 ] as const;
 
