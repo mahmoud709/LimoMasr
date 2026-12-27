@@ -59,14 +59,14 @@ export default async function Home({ searchParams }: { searchParams?: Promise<{ 
           <HeroCarousel images={settings.heroImages || (settings.heroImage ? [settings.heroImage] : [])} locale={locale} />
 
           <div className="relative z-20 mx-auto max-w-[1400px] px-8 w-full pointer-events-none">
-            <div className="flex flex-col items-start text-start max-w-4xl py-8 md:py-24 mb-12 md:mb-0 mt-4 md:mt-0 pointer-events-none">
+            <div className="flex w-full min-w-0 flex-col items-start text-start max-w-4xl py-8 md:py-24 mb-12 md:mb-0 mt-4 md:mt-0 pointer-events-none">
               <p className="text-[#d0a755] font-bold tracking-widest text-sm md:text-base mb-3 md:mb-6 drop-shadow-md uppercase">
                 {t.hero.eyebrow}
               </p>
-              <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black text-white leading-[1.3] md:leading-[1.2] max-[340px]:min-h-[3.9em] md:min-h-[2.4em] mb-4 md:mb-8 drop-shadow-lg">
+              <h1 className="w-full max-w-full break-words text-3xl sm:text-5xl lg:text-7xl font-black text-white leading-[1.3] md:leading-[1.2] max-[340px]:min-h-[3.9em] md:min-h-[2.4em] mb-4 md:mb-8 drop-shadow-lg">
                 {locale === "en" ? "Hotel, Limousine & Travel Services in Egypt" : "حجز فنادق وليموزين وخدمات سفر في مصر"}
               </h1>
-              <p className="text-white/90 text-sm md:text-xl leading-[1.6] md:leading-[1.8] min-h-[6.4em] md:min-h-0 mb-6 md:mb-8 max-w-xl font-medium drop-shadow-md">
+              <p className="w-full max-w-xl break-words text-white/90 text-sm md:text-xl leading-[1.6] md:leading-[1.8] min-h-[6.4em] md:min-h-0 mb-6 md:mb-8 font-medium drop-shadow-md">
                 {t.hero.text}
               </p>
 
@@ -102,9 +102,9 @@ export default async function Home({ searchParams }: { searchParams?: Promise<{ 
                     <Link
                       key={idx}
                       href={withLang(card.href, locale)}
-                      className="group flex items-center justify-between p-4 rounded-2xl bg-white/10 backdrop-blur-md hover:bg-white/20 border border-white/10 hover:border-[#d0a755]/50 transition-all duration-300 text-white min-w-0"
+                      className="group flex flex-nowrap items-center justify-between gap-3 p-4 rounded-2xl bg-white/10 backdrop-blur-md hover:bg-white/20 border border-white/10 hover:border-[#d0a755]/50 transition-all duration-300 text-white min-w-0"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex min-w-0 flex-1 items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
                           {card.icon}
                         </div>
@@ -113,7 +113,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<{ 
                           <span className="text-[10px] text-white/50 leading-normal">{card.subtitle}</span>
                         </div>
                       </div>
-                      <svg className={`w-3.5 h-3.5 text-white/60 shrink-0 group-hover:text-[#d0a755] transition-colors ${isRtl ? 'rotate-0 group-hover:-translate-x-1' : 'rotate-180 group-hover:translate-x-1'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className={`w-3.5 h-3.5 text-white/60 shrink-0 self-center group-hover:text-[#d0a755] transition-colors ${isRtl ? 'order-first rotate-180 group-hover:translate-x-1' : 'order-last rotate-180 group-hover:translate-x-1'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 12H5m7 7l-7-7 7-7" />
                       </svg>
                     </Link>
