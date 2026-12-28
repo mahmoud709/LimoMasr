@@ -41,14 +41,20 @@ export function ReviewsSection({ locale, initialReviews }: { locale: Locale; ini
             {reviews.length > 0 ? (
               (reviews.length > 4 ? [...reviews, ...reviews, ...reviews, ...reviews] : reviews).map((review, idx) => {
                 const dateObj = new Date(review.date);
-                const formattedDate = locale === "ar" 
-                  ? `${dateObj.toLocaleString('ar-EG', { month: 'long' })} ${dateObj.getFullYear()}`
-                  : `${dateObj.toLocaleString('en-US', { month: 'long' })} ${dateObj.getFullYear()}`;
+                const hasArabicText = /[\u0600-\u06FF]/.test(`${review.name} ${review.text}`);
+                const reviewDirection = hasArabicText ? "rtl" : "ltr";
+                const formattedDate = Number.isNaN(dateObj.getTime())
+                  ? ""
+                  : dateObj.toLocaleDateString(hasArabicText ? "ar-EG" : "en-US", {
+                      month: "long",
+                      year: "numeric",
+                    });
 
                 return (
                   <div 
                     key={`${review.id}-${idx}`}
-                    className={`shrink-0 w-[300px] md:w-[350px] bg-white rounded-2xl p-6 shadow-sm border border-black/5 flex flex-col transition-all hover:shadow-md ${reviews.length > 4 ? 'cursor-grab active:cursor-grabbing' : ''}`}
+                    dir={reviewDirection}
+                    className={`shrink-0 w-[300px] md:w-[350px] bg-white rounded-2xl p-6 shadow-sm border border-black/5 flex flex-col transition-all hover:shadow-md text-start ${reviews.length > 4 ? 'cursor-grab active:cursor-grabbing' : ''}`}
                     style={{ whiteSpace: 'normal' }}
                   >
                     <div className="flex justify-between items-start mb-4">
@@ -57,7 +63,7 @@ export function ReviewsSection({ locale, initialReviews }: { locale: Locale; ini
                       ) : (
                         <div className="w-6 h-6 rounded-full bg-[#d0a755]/20 flex items-center justify-center text-[#d0a755] font-bold text-xs">W</div>
                       )}
-                      <span className="text-xs text-[#1a2b3c]/50 font-medium">{formattedDate}</span>
+                      <span className="text-xs text-[#1a2b3c]/65 font-medium whitespace-nowrap">{formattedDate}</span>
                     </div>
                     
                     <h4 className="font-bold text-[#1a2b3c] text-lg mb-2 truncate">{review.name}</h4>

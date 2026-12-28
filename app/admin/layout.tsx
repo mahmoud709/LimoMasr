@@ -30,9 +30,9 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   return (
     <QueryProvider>
       <ToastProvider>
-        <div className="min-h-screen bg-[#f0f2f5] flex" dir="rtl">
+        <div className="admin-shell min-h-[100dvh] w-full max-w-[100vw] min-w-0 overflow-x-clip bg-[#f0f2f5] flex" dir="rtl">
           <AdminSidebar />
-          <div className="flex-1 flex flex-col min-w-0 lg:mr-64">
+          <div className="flex-1 w-full min-w-0 max-w-full overflow-x-clip flex flex-col lg:mr-64">
             <AdminHeader />
             {children}
           </div>

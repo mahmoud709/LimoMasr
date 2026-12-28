@@ -30,6 +30,7 @@ export default function MessagesPage() {
   
   const [page, setPage] = useState(1);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
+  const [selectedMessage, setSelectedMessage] = useState<ContactMessage | null>(null);
   const limit = 10;
 
   const { data, isLoading } = useQuery<{ messages: ContactMessage[], total: number }>({
@@ -82,7 +83,7 @@ export default function MessagesPage() {
   });
 
   return (
-    <div className="flex-1 p-8">
+    <main className="flex-1 min-w-0 max-w-full p-4 sm:p-6 lg:p-8 overflow-x-hidden">
       {/* Header */}
       <div className="mb-6 flex items-center justify-between">
         <div>
@@ -93,8 +94,8 @@ export default function MessagesPage() {
 
       {/* Table */}
       <div className="bg-white rounded-2xl shadow-sm border border-black/5 overflow-hidden flex flex-col">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-right min-w-[900px]">
+        <div className="hidden md:block overflow-x-auto">
+          <table className="w-full table-fixed text-sm text-right">
             <thead>
               <tr className="bg-[#f8f9fa] border-b border-black/5">
                 {["المرسل", "البريد الإلكتروني", "الهاتف", "الرسالة", "التاريخ", "الحالة", "إجراء"].map(h => (
@@ -110,9 +111,9 @@ export default function MessagesPage() {
               ) : messages.map(msg => (
                 <tr key={msg.id} className={`border-t border-black/5 hover:bg-[#f8f9fa] transition-colors ${!msg.read ? "bg-blue-50/30" : ""}`}>
                   <td className="px-5 py-4 font-bold text-[#1a2b3c]">{msg.name}</td>
-                  <td className="px-5 py-4 text-[#1a2b3c]/60 font-mono text-left" dir="ltr">{msg.email}</td>
-                  <td className="px-5 py-4 text-[#1a2b3c]/60 font-mono text-left" dir="ltr">{msg.phone || "-"}</td>
-                  <td className="px-5 py-4 text-[#1a2b3c]/70 max-w-xs truncate" title={msg.message}>{msg.message}</td>
+                  <td className="px-5 py-4 text-[#1a2b3c]/60 font-mono text-left break-words" dir="ltr">{msg.email}</td>
+                  <td className="px-5 py-4 text-[#1a2b3c]/60 font-mono text-left break-words" dir="ltr">{msg.phone || "-"}</td>
+                  <td className="px-5 py-4 text-[#1a2b3c]/70 max-w-xs break-words"><button type="button" onClick={() => setSelectedMessage(msg)} className="block max-w-xs text-right line-clamp-2 hover:text-[#d0a755] transition-colors" title="عرض الرسالة كاملة">{msg.message}</button></td>
                   <td className="px-5 py-4 text-[#1a2b3c]/50" dir="ltr">{formatDateTime(msg.createdAt)}</td>
                   <td className="px-5 py-4">
                     {msg.read ? (
@@ -149,6 +150,37 @@ export default function MessagesPage() {
           </table>
         </div>
         
+        {/* Mobile message cards: avoids forcing a wide table on small screens */}
+        <div className="md:hidden divide-y divide-black/5">
+          {isLoading ? (
+            <div className="px-5 py-16 text-center text-[#1a2b3c]/30 text-sm">جاري التحميل…</div>
+          ) : messages.length === 0 ? (
+            <div className="px-5 py-16 text-center text-[#1a2b3c]/30 text-sm">لا توجد رسائل</div>
+          ) : messages.map(msg => (
+            <article key={msg.id} className={`p-4 space-y-3 ${!msg.read ? "bg-blue-50/30" : ""}`} dir="rtl">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="font-black text-[#1a2b3c] truncate">{msg.name}</h3>
+                  <p className="text-xs text-[#1a2b3c]/60 font-mono break-all" dir="ltr">{msg.email}</p>
+                  {msg.phone && <p className="text-xs text-[#1a2b3c]/60 font-mono" dir="ltr">{msg.phone}</p>}
+                </div>
+                <span className={`shrink-0 px-2.5 py-1 rounded-full text-[10px] font-black border ${msg.read ? "bg-gray-50 text-gray-600 border-gray-200" : "bg-blue-50 text-blue-700 border-blue-200"}`}>
+                  {msg.read ? "مقروءة" : "جديدة"}
+                </span>
+              </div>
+              <button type="button" onClick={() => setSelectedMessage(msg)} className="w-full rounded-xl bg-slate-50 border border-slate-100 p-3 text-right text-sm leading-7 text-[#1a2b3c]/75 line-clamp-3 hover:border-[#d0a755]/50 transition-colors">
+                {msg.message}
+              </button>
+              <div className="flex items-center justify-between gap-3">
+                <time className="text-[11px] text-[#1a2b3c]/50" dir="ltr">{formatDateTime(msg.createdAt)}</time>
+                <div className="flex items-center gap-2">
+                  <button onClick={() => updateStatusMutation.mutate({ id: msg.id, read: !msg.read })} className="w-8 h-8 rounded-full flex items-center justify-center text-blue-600 bg-blue-50" aria-label="تغيير حالة القراءة"><FiCheckCircle className="w-4 h-4" /></button>
+                  <button onClick={() => setDeleteConfirm(msg.id)} className="w-8 h-8 rounded-full flex items-center justify-center text-red-400 bg-red-50" aria-label="حذف الرسالة"><FiTrash2 className="w-4 h-4" /></button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
         {/* Pagination Controls */}
         {totalPages > 1 && (
           <div className="border-t border-black/5 p-4 flex items-center justify-between bg-[#f8f9fa]">
@@ -175,6 +207,17 @@ export default function MessagesPage() {
         )}
       </div>
 
+      {selectedMessage && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-[#0F1115]/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="نص الرسالة">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] overflow-hidden flex flex-col" dir="rtl">
+            <div className="p-4 sm:p-6 border-b border-slate-100 flex items-start justify-between gap-4">
+              <div className="min-w-0"><h2 className="text-lg font-black text-[#1a2b3c]">رسالة من {selectedMessage.name}</h2><p className="text-xs text-slate-400 mt-1 break-all" dir="ltr">{selectedMessage.email}</p></div>
+              <button type="button" onClick={() => setSelectedMessage(null)} className="shrink-0 px-3 py-2 rounded-xl bg-slate-100 text-[#1a2b3c] font-black text-xs">إغلاق</button>
+            </div>
+            <div className="p-4 sm:p-6 overflow-y-auto"><p className="whitespace-pre-wrap break-words text-sm sm:text-base leading-8 text-[#1a2b3c]">{selectedMessage.message}</p></div>
+          </div>
+        </div>
+      )}
       {/* Delete Confirmation Modal */}
       {deleteConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F1115]/80 backdrop-blur-md">
@@ -197,6 +240,6 @@ export default function MessagesPage() {
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
 }

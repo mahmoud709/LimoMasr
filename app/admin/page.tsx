@@ -24,7 +24,7 @@ export default async function AdminPage() {
 
 
   return (
-    <div className="flex-1 p-6 md:p-10 lg:p-12 max-w-[1600px] mx-auto w-full space-y-8 animate-reveal-1">
+    <main className="flex-1 min-w-0 max-w-full p-4 sm:p-6 md:p-10 lg:p-12 mx-auto w-full space-y-8 animate-reveal-1 overflow-x-hidden">
       
       {/* 1. Executive Hero Welcome Banner */}
       <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-r from-[#1a2b3c] via-[#0F1115] to-[#1a2b3c] p-8 md:p-12 text-white shadow-2xl border border-white/10">
@@ -192,6 +192,6 @@ export default async function AdminPage() {
 
       {/* 6. Live Interactive Recent Bookings Table with Customer 360 Drawer */}
       <RecentBookingsTable bookings={bookings} reviews={reviews} />
-    </div>
+    </main>
   );
 }

@@ -34,7 +34,7 @@ export function AdminSidebar() {
     exact ? pathname === href : pathname.startsWith(href);
 
   const SidebarContent = () => (
-    <div className="flex flex-col h-full">
+    <div className="flex min-h-full flex-col">
       {/* Brand */}
       <div className="px-6 py-6 border-b border-white/10">
         <div className="flex items-center gap-3">
@@ -56,7 +56,7 @@ export function AdminSidebar() {
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 px-3 py-5 space-y-1 overflow-y-auto">
+      <nav className="flex-1 px-3 py-5 space-y-1 overflow-visible">
         {navItems.map(({ href, label, icon: Icon, exact }) => {
           const active = isActive(href, exact);
           return (
@@ -92,7 +92,7 @@ export function AdminSidebar() {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex fixed top-0 right-0 h-full w-64 bg-[#1a2b3c] flex-col z-40 shadow-2xl">
+      <aside className="hidden lg:flex fixed top-0 right-0 h-full w-64 bg-[#1a2b3c] flex-col z-40 shadow-2xl overflow-y-auto scrollbar-hide overscroll-contain">
         <SidebarContent />
       </aside>
 
@@ -113,7 +113,7 @@ export function AdminSidebar() {
       )}
 
       {/* Mobile sidebar drawer */}
-      <aside className={`lg:hidden fixed top-0 right-0 h-full w-72 bg-[#1a2b3c] flex flex-col z-50 shadow-2xl transition-transform duration-300 ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
+      <aside className={`lg:hidden fixed top-0 right-0 h-full w-72 bg-[#1a2b3c] flex flex-col z-50 shadow-2xl transition-transform duration-300 overflow-y-auto scrollbar-hide overscroll-contain ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
         <SidebarContent />
       </aside>
     </>

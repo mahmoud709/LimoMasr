@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import type { Booking, BookingStatus } from "@/lib/types";
 import { 
   FiX, FiUser, FiPhone, FiCalendar, FiClock, FiMapPin, 
@@ -174,6 +174,15 @@ export function BookingDetailsModal({
   const queryClient = useQueryClient();
   const toast = useToast();
 
+  useEffect(() => {
+    if (!booking) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [booking]);
+
   const parsed = useMemo(() => {
     if (!booking) return null;
     return parseBookingNotes(booking.notes, booking.customerName);
@@ -205,23 +214,23 @@ export function BookingDetailsModal({
   const waLink = cleanPhone ? `https://wa.me/${cleanPhone}` : null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F1115]/80 backdrop-blur-md animate-in fade-in duration-200" dir="rtl">
-      <div className="bg-white rounded-[2rem] shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-100 animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center overflow-y-auto overscroll-contain p-2 sm:p-4 bg-[#0F1115]/80 backdrop-blur-md animate-in fade-in duration-200" dir="rtl">
+      <div className="bg-white rounded-2xl sm:rounded-[2rem] shadow-2xl w-full max-w-2xl h-[calc(100dvh-1rem)] sm:h-auto sm:max-h-[calc(100dvh-2rem)] min-h-0 flex flex-col overflow-hidden border border-slate-100 animate-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#1a2b3c] via-[#0F1115] to-[#1a2b3c] p-6 text-white relative flex items-start justify-between gap-4">
-          <div className="space-y-2 flex-1">
+        <div className="bg-gradient-to-r from-[#1a2b3c] via-[#0F1115] to-[#1a2b3c] p-4 sm:p-6 text-white relative flex items-start justify-between gap-3 shrink-0">
+          <div className="space-y-2 flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
               <ServiceBadge type={booking.type} />
               <span className={`px-3 py-1 rounded-full text-xs font-black border ${s.bg} ${s.color} ${s.border}`}>
                 {s.label}
               </span>
             </div>
-            <h2 className="text-xl md:text-2xl font-black text-white leading-snug">
+            <h2 className="text-lg sm:text-xl md:text-2xl font-black text-white leading-snug break-words">
               {booking.serviceName}
             </h2>
             <p className="text-xs text-white/50 font-mono dir-ltr flex items-center gap-1.5">
-              <span>رقم الحجز:</span> <span className="text-[#d0a755] font-bold">{booking.id}</span>
+              <span>رقم الحجز:</span> <span className="text-[#d0a755] font-bold break-all">{booking.id}</span>
             </p>
           </div>
 
@@ -234,10 +243,10 @@ export function BookingDetailsModal({
         </div>
 
         {/* Scrollable Content */}
-        <div className="p-6 overflow-y-auto space-y-6 flex-1 text-[#1a2b3c]">
+        <div className="min-h-0 p-3 sm:p-6 overflow-x-hidden overflow-y-auto overscroll-contain space-y-4 sm:space-y-6 flex-1 text-[#1a2b3c]">
           
           {/* Customer Main Info Card */}
-          <div className="bg-slate-50 p-5 rounded-2xl border border-slate-100 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-100 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-2xl bg-[#1a2b3c] text-[#d0a755] font-black text-lg flex items-center justify-center shadow-md">
                 {booking.customerName ? booking.customerName.charAt(0).toUpperCase() : "U"}

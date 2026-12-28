@@ -113,7 +113,7 @@ export function AdminHeader() {
   }, []);
 
   return (
-    <div className="h-20 bg-white border-b border-slate-100 flex items-center justify-end px-8 sticky top-0 z-30 shadow-sm">
+    <div className="h-16 sm:h-20 w-full min-w-0 bg-white border-b border-slate-100 flex items-center justify-end px-4 sm:px-8 sticky top-0 z-30 shadow-sm">
       <div className="relative" ref={dropdownRef}>
         <button 
           onClick={() => setIsOpen(!isOpen)}
@@ -129,7 +129,7 @@ export function AdminHeader() {
 
         {/* Dropdown */}
         {isOpen && (
-          <div className="absolute left-0 mt-3 w-[360px] bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-200 origin-top-left">
+          <div className="absolute left-0 mt-3 w-[min(360px,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-200 origin-top-left">
             <div className="p-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
               <h3 className="font-black text-[#0F1115] text-sm tracking-tight">أحدث الإشعارات</h3>
               <span className="bg-rose-100 text-rose-600 text-[10px] font-black px-2 py-1 rounded-md">
