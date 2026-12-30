@@ -214,7 +214,7 @@ export function FlightCarousel({
 
           {/* View All Text Link */}
           <Link
-            href={isEn ? "/en/flights" : "/flights"}
+            href={`/${isEn ? "en" : "ar"}/flights`}
             className="text-sm font-bold text-[#1a2b3c] hover:text-[#f0a500] transition-colors hidden sm:block shrink-0"
           >
             {viewAllText || (isEn ? "Book Flight" : "احجز رحلة طيران")}
@@ -306,7 +306,7 @@ export function FlightCarousel({
                     </span>
                   </div>
                   <Link
-                    href={isEn ? "/en/flights#booking-form" : "/flights#booking-form"}
+                    href={`/${isEn ? "en" : "ar"}/flights#booking-form`}
                     onClick={(e) => {
                       const formElement = document.getElementById("booking-form") || document.querySelector("form");
                       if (formElement) {

@@ -203,7 +203,7 @@ export function HotelsCarousel({
 
           {/* View All Text Link */}
           <Link
-            href={isEn ? "/en/hotels" : "/hotels"}
+            href={`/${isEn ? "en" : "ar"}/hotels`}
             className="text-sm font-bold text-[#1a2b3c] hover:text-[#f0a500] transition-colors hidden sm:block shrink-0"
           >
             {viewAllText || (isEn ? "View All Hotels" : "عرض الفنادق")}
@@ -291,7 +291,7 @@ export function HotelsCarousel({
                     </span>
                   </div>
                   <Link
-                    href={isEn ? "/en/hotels#booking-form" : "/hotels#booking-form"}
+                    href={`/${isEn ? "en" : "ar"}/hotels#booking-form`}
                     onClick={(e) => {
                       const formElement = document.getElementById("booking-form") || document.querySelector("form");
                       if (formElement) {

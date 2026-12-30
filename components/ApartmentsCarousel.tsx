@@ -198,7 +198,7 @@ export function ApartmentsCarousel({
 
           {/* View All Text Link */}
           <Link
-            href={isEn ? "/en/hotel-apartments" : "/hotel-apartments"}
+            href={`/${isEn ? "en" : "ar"}/hotel-apartments`}
             className="text-sm font-bold text-[#1a2b3c] hover:text-[#f0a500] transition-colors hidden sm:block shrink-0"
           >
             {viewAllText || (isEn ? "View All Apartments" : "عرض الشقق")}
@@ -297,7 +297,7 @@ export function ApartmentsCarousel({
                     </span>
                   </div>
                   <Link
-                    href={isEn ? "/en/hotel-apartments#booking-form" : "/hotel-apartments#booking-form"}
+                    href={`/${isEn ? "en" : "ar"}/hotel-apartments#booking-form`}
                     onClick={(e) => {
                       const formElement = document.getElementById("booking-form") || document.querySelector("form");
                       if (formElement) {

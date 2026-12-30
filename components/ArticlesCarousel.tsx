@@ -113,7 +113,7 @@ export function ArticlesCarousel({ articles, isEn }: { articles: ArticlePreview[
 
           {/* Read All Articles Button after buttons */}
           <Link 
-            href={isEn ? "/en/blog" : "/blog"}
+            href={`/${isEn ? "en" : "ar"}/blog`}
             className="shrink-0 px-6 py-3 bg-white text-[#1a2b3c] border border-black/10 text-sm font-bold rounded-full hover:bg-[#1a2b3c] hover:text-white transition-colors shadow-sm flex items-center gap-2 justify-center group"
           >
             <span>{isEn ? "Read All Articles" : "اقرأ كل المقالات"}</span>

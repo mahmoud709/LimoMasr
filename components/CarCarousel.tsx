@@ -53,7 +53,7 @@ export function CarCarousel({ cars, title, viewAllText, locale = "ar", currency 
 
           {/* View All Text Link after arrows */}
           {viewAllText && (
-            <Link href={isEn ? "/en/cars" : "/cars"} className="text-sm font-bold text-[#1a2b3c] hover:text-[#f0a500] transition-colors hidden sm:block shrink-0">
+            <Link href={`/${isEn ? "en" : "ar"}/cars`} className="text-sm font-bold text-[#1a2b3c] hover:text-[#f0a500] transition-colors hidden sm:block shrink-0">
               {viewAllText}
             </Link>
           )}

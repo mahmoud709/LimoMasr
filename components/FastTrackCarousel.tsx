@@ -55,7 +55,7 @@ export function FastTrackCarousel({ packages, title, viewAllText, locale = "ar",
 
           {/* View All Text Link after arrows */}
           {viewAllText && (
-            <Link href={isEn ? "/en/fast-track" : "/fast-track"} className="text-sm font-bold text-[#1a2b3c] hover:text-[#f0a500] transition-colors hidden sm:block shrink-0">
+            <Link href={`/${isEn ? "en" : "ar"}/fast-track`} className="text-sm font-bold text-[#1a2b3c] hover:text-[#f0a500] transition-colors hidden sm:block shrink-0">
               {viewAllText}
             </Link>
           )}
@@ -130,7 +130,7 @@ export function FastTrackCarousel({ packages, title, viewAllText, locale = "ar",
                     <span className="text-xl font-black text-[#8a6b1f]">{formatCurrency(item.price, item.currency, locale, currency, exchangeRate)}</span>
                     <span className="text-[10px] font-bold text-[#1a2b3c]/40">{locale === "en" ? "/ person" : "/ للفرد"}</span>
                   </div>
-                  <Link href="/fast-track" className="inline-flex items-center justify-center bg-[#1a2b3c] text-white hover:bg-[#d0a755] hover:text-[#1a2b3c] px-4 py-2 rounded-xl text-[11px] font-bold transition-all duration-300 shadow-md hover:shadow-lg whitespace-nowrap">
+                  <Link href={`/${isEn ? "en" : "ar"}/fast-track`} className="inline-flex items-center justify-center bg-[#1a2b3c] text-white hover:bg-[#d0a755] hover:text-[#1a2b3c] px-4 py-2 rounded-xl text-[11px] font-bold transition-all duration-300 shadow-md hover:shadow-lg whitespace-nowrap">
                     {locale === "en" ? "Book Now" : "احجز الآن"}
                   </Link>
                 </div>
