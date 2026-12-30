@@ -46,7 +46,7 @@ export function proxy(req: NextRequest) {
 
   // 3. Detect and handle path-prefixed locale routing (/en/... or /ar/...)
 
-  if (hasEnPrefix || hasArPrefix || pathname === "/") {
+  if (hasEnPrefix || hasArPrefix) {
     const locale = hasEnPrefix
       ? "en"
       : hasArPrefix
@@ -75,13 +75,21 @@ export function proxy(req: NextRequest) {
     return response;
   }
 
+  if (pathname === "/") {
+    const locale = req.cookies.get("NEXT_LOCALE")?.value === "en" ? "en" : "ar";
+    const redirectUrl = new URL(`/${locale}${search}`, req.url);
+    const response = NextResponse.redirect(redirectUrl, 308);
+    response.cookies.set("NEXT_LOCALE", locale, { path: "/", maxAge: 31536000, sameSite: "lax" });
+    return response;
+  }
+
   // 4. Default: No prefix. Redirect to the stored locale, or default to Arabic
   const storedLocale = req.cookies.get("NEXT_LOCALE")?.value || "ar";
   const locale = storedLocale === "en" ? "en" : "ar";
 
   const redirectUrl = new URL(`/${locale}${pathname === "/" ? "" : pathname}${search}`, req.url);
 
-  return NextResponse.redirect(redirectUrl);
+  return NextResponse.redirect(redirectUrl, 308);
 }
 
 export const config = {

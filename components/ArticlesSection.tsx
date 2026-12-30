@@ -5,7 +5,7 @@ import { ArticlesCarousel } from "./ArticlesCarousel";
 
 export async function ArticlesSection({ locale = "ar" }: { locale?: Locale }) {
   const isEn = locale === 'en';
-  const articles = await getArticles(true);
+  const articles = await getArticles(true, false);
 
   return (
     <section className="relative w-full py-24 bg-white overflow-hidden border-t border-black/5">

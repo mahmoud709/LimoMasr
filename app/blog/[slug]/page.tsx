@@ -45,7 +45,7 @@ export default async function ArticlePage({
     params,
     searchParams ?? Promise.resolve<{ __locale?: string }>({}),
     getSiteSettings(),
-    getArticles(true)
+    getArticles(true, false)
   ]);
 
   const article = await getArticleBySlug(decodeURIComponent(slug));

@@ -22,7 +22,7 @@ export default async function BlogPage({
   const [searchParamsResolved, settings, articles] = await Promise.all([
     searchParams ?? Promise.resolve<{ __locale?: string }>({}),
     getSiteSettings(),
-    getArticles(true),
+    getArticles(true, false),
   ]);
 
   const cookieStore = await cookies();

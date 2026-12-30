@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getDb } from "@/lib/mongodb";
+import { getArticles } from "@/lib/data";
 import { localizedUrl, serviceSeo } from "@/lib/seo";
 import { hasEnglishArticle } from "@/lib/article-publication";
 
@@ -10,10 +11,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const db = await getDb();
   const [cars, articles] = await Promise.all([
     db.collection("cars").find({}, { projection: { slug: 1 } }).toArray(),
-    db.collection("articles").find({ published: { $ne: false } }, { projection: { slug: 1, "translations.en.title": 1, "translations.en.excerpt": 1, "translations.en.content": 1 } }).toArray(),
+    getArticles(true, false),
   ]);
   const paths = new Map<string, boolean>(Object.keys(serviceSeo).map(path => [path, true]));
   for (const car of cars) if (typeof car.slug === "string" && car.slug.trim()) paths.set("/cars/" + encodeURIComponent(car.slug), true);
+  // The same readiness predicate used by article metadata controls whether /en is emitted.
   for (const article of articles) if (typeof article.slug === "string" && article.slug.trim()) paths.set("/blog/" + encodeURIComponent(article.slug), hasEnglishArticle(article));
   return [...paths].flatMap(([path, englishReady]) => (englishReady ? ["ar", "en"] as const : ["ar"] as const).map(locale => ({
     url: localizedUrl(path, locale),

@@ -32,7 +32,7 @@ async function readJsonFallback<T>(fileName: string): Promise<T | null> {
   }
 }
 
-export async function getArticles(onlyPublished = false): Promise<Article[]> {
+export async function getArticles(onlyPublished = false, allowFallback = true): Promise<Article[]> {
   try {
     const db = await getDb();
     const collection = db.collection<Article>("articles");
@@ -48,6 +48,7 @@ export async function getArticles(onlyPublished = false): Promise<Article[]> {
     }
     return result;
   } catch {
+    if (!allowFallback) throw new Error("Article storage is unavailable.");
     console.error("Failed to fetch articles from DB, falling back to JSON:", "Operation failed");
     const fallbackArticles = await readJsonFallback<Article[]>("articles.json");
     const list = (fallbackArticles || []).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
@@ -59,7 +60,7 @@ export async function getArticles(onlyPublished = false): Promise<Article[]> {
 }
 
 export async function getArticleBySlug(slug: string, onlyPublished = true): Promise<Article | null> {
-  const articles = await getArticles(onlyPublished);
+  const articles = await getArticles(onlyPublished, false);
   return articles.find(a => a.slug === slug) || null;
 }
 
