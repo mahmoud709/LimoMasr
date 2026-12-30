@@ -3,7 +3,7 @@ export const generateMetadata = serviceMetadata("/stays");
 import { BookingForm } from "@/components/BookingForm";
 import { PublicLayout } from "@/components/PublicLayout";
 import { SectionHeader } from "@/components/SectionHeader";
-import { getSiteSettings, getHotels, getHotelApartments } from "@/lib/data";
+import { getSiteSettings, getContactSettings, getHotels, getHotelApartments } from "@/lib/data";
 import { CinematicBackground } from "@/components/CinematicBackground";
 import { HotelMarquee } from "@/components/HotelMarquee";
 import { HotelsCarousel } from "@/components/HotelsCarousel";
@@ -16,7 +16,7 @@ import { withLang } from "@/lib/i18n";
 export const dynamic = "force-dynamic";
 
 export default async function StaysPage({ searchParams }: { searchParams: Promise<{ type?: string; __locale?: string }> }) {
-  const [settings, hotels, apartments, resolvedSearchParams] = await Promise.all([getSiteSettings(), getHotels(), getHotelApartments(), searchParams]);
+  const [settings, contact, hotels, apartments, resolvedSearchParams] = await Promise.all([getSiteSettings(), getContactSettings(), getHotels(), getHotelApartments(), searchParams]);
   const cookieStore = await cookies();
   const locale = ((resolvedSearchParams?.__locale || cookieStore.get('NEXT_LOCALE')?.value || 'ar') as Locale);
   const currency = cookieStore.get('NEXT_CURRENCY')?.value || "USD";
@@ -29,16 +29,16 @@ export default async function StaysPage({ searchParams }: { searchParams: Promis
     <PublicLayout settings={settings} whatsappType="hotel" locale={locale}>
       <main className="mx-auto w-full relative z-10 flex flex-col pt-32 pb-8">
         <div className="animate-reveal-1 px-8 max-w-7xl mx-auto w-full mb-8">
-          <SectionHeader as="h1" 
-            eyebrow={locale === "en" ? "Accommodations" : "الإقامات"} 
-            title={locale === "en" ? "Choose Your Perfect Stay" : "اختر إقامتك المثالية"} 
-            text={locale === "en" ? "We provide you with the best hotel options and luxury apartments to suit all your needs." : "نوفر لك أفضل خيارات الفنادق والشقق الفندقية الفاخرة لتناسب جميع احتياجاتك."} 
+          <SectionHeader as="h1"
+            eyebrow={locale === "en" ? "Accommodations" : "الإقامات"}
+            title={locale === "en" ? "Choose Your Perfect Stay" : "اختر إقامتك المثالية"}
+            text={locale === "en" ? "We provide you with the best hotel options and luxury apartments to suit all your needs." : "نوفر لك أفضل خيارات الفنادق والشقق الفندقية الفاخرة لتناسب جميع احتياجاتك."}
           />
-          
+
           {/* Tabs */}
           <div className="flex justify-center mt-10">
             <div className="bg-[#1a2b3c]/5 border border-black/5 p-1.5 rounded-2xl inline-flex relative shadow-inner">
-              <Link 
+              <Link
                 href={withLang("/stays?type=hotels", locale)}
                 className={`px-8 py-3 rounded-xl text-sm md:text-base font-bold transition-all duration-300 relative z-10 flex items-center gap-2 ${currentType === 'hotels' ? 'text-white bg-[#1a2b3c] shadow-lg scale-100' : 'text-[#1a2b3c]/60 hover:text-[#1a2b3c] hover:bg-black/5 scale-95'}`}
               >
@@ -47,7 +47,7 @@ export default async function StaysPage({ searchParams }: { searchParams: Promis
                 </svg>
                 {locale === 'en' ? 'Hotels' : 'الفنادق'}
               </Link>
-              <Link 
+              <Link
                 href={withLang("/stays?type=apartments", locale)}
                 className={`px-8 py-3 rounded-xl text-sm md:text-base font-bold transition-all duration-300 relative z-10 flex items-center gap-2 ${currentType === 'apartments' ? 'text-white bg-[#1a2b3c] shadow-lg scale-100' : 'text-[#1a2b3c]/60 hover:text-[#1a2b3c] hover:bg-black/5 scale-95'}`}
               >
@@ -121,18 +121,18 @@ export default async function StaysPage({ searchParams }: { searchParams: Promis
                 </div>
               </section>
               <div id="booking-form" className="h-fit sticky top-32">
-                <BookingForm 
-                  type="hotel" 
-                  serviceRefId="hotel-request" 
-                  serviceName={locale === "en" ? "Hotel Booking Request" : "طلب حجز فندق"} 
-                  whatsappNumber={settings.whatsappServiceNumber} 
+                <BookingForm
+                  type="hotel"
+                  serviceRefId="hotel-request"
+                  serviceName={locale === "en" ? "Hotel Booking Request" : "طلب حجز فندق"}
+                  whatsappNumber={contact?.whatsappServiceNumber ?? null}
                   locale={locale}
                   currency={currency}
                   exchangeRate={exchangeRate}
                 />
               </div>
             </div>
-            
+
             <div className="max-w-7xl mx-auto w-full px-8 mb-16">
               <HotelsCarousel
                 hotels={hotels}
@@ -199,11 +199,11 @@ export default async function StaysPage({ searchParams }: { searchParams: Promis
                 </div>
               </section>
               <div id="booking-form" className="h-fit sticky top-32">
-                <BookingForm 
-                  type="apartment" 
-                  serviceRefId="hotel-apartments-request" 
-                  serviceName={locale === "en" ? "Hotel Apartments Booking Request" : "طلب حجز شقق فندقية"} 
-                  whatsappNumber={settings.whatsappServiceNumber} 
+                <BookingForm
+                  type="apartment"
+                  serviceRefId="hotel-apartments-request"
+                  serviceName={locale === "en" ? "Hotel Apartments Booking Request" : "طلب حجز شقق فندقية"}
+                  whatsappNumber={contact?.whatsappServiceNumber ?? null}
                   locale={locale}
                   currency={currency}
                   exchangeRate={exchangeRate}

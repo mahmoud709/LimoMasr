@@ -240,7 +240,7 @@ export function HotelsCarousel({
                 {/* Hotel Image */}
                 <div className="w-[calc(100%+3rem)] md:w-[calc(100%+4rem)] h-56 -mt-6 md:-mt-8 -mx-6 md:-mx-8 mb-6 relative overflow-hidden rounded-t-2xl bg-gray-50 shrink-0">
                   
-                  <div className="absolute inset-0 flex items-center justify-center text-sm text-[#1a2b3c]/60">{isEn ? "Hotel photo unavailable" : "صورة الفندق غير متاحة"}</div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#f4f1ea] via-white to-[#e8edf2] flex items-end justify-center p-5"><span className="text-[#1a2b3c] font-black text-center">{name}</span></div>
                   {item.image && <ResponsiveImage
                     src={item.image}
                     alt={name}

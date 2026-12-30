@@ -15,7 +15,7 @@ export function FastTrackClient({
   exchangeRate = 50
 }: { 
   packages: FastTrackPackage[];
-  whatsappNumber: string;
+  whatsappNumber: string | null;
   locale?: Locale;
   currency?: string;
   exchangeRate?: number;

@@ -12,6 +12,7 @@ import type {
   FlightRoute,
   ApartmentItem,
   SiteSettings,
+  ContactSettings,
   ContactMessage,
   Review,
   Article,
@@ -549,7 +550,7 @@ export async function getLiveExchangeRates() {
   }
 }
 
-export async function getSiteSettings(): Promise<SiteSettings> {
+export async function getSiteSettings(allowFallback = true): Promise<SiteSettings> {
   // Start the independent rate request alongside the settings read.
   const liveRatesPromise = getLiveExchangeRates();
   let settingsToReturn: SiteSettings | null = null;
@@ -631,6 +632,20 @@ export const getHomepageData = unstable_cache(
   ["homepage-data-v1"],
   { revalidate: 60, tags: ["homepage-data"] }
 );
+
+export async function getContactSettings(): Promise<ContactSettings | null> {
+  try {
+    const settings = await getSiteSettings(false);
+    return {
+      whatsappCarNumber: settings.whatsappCarNumber,
+      whatsappServiceNumber: settings.whatsappServiceNumber,
+      address: settings.address,
+      socialLinks: settings.socialLinks,
+    };
+  } catch {
+    return null;
+  }
+}
 
 export async function saveSiteSettings(settings: SiteSettings) {
   const db = await getDb();

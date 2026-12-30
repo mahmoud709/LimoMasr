@@ -19,7 +19,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import type { ArticlePreview } from "@/lib/article-preview";
 import { formatArticleReadTime } from "@/lib/utils";
-import type { Article, SiteSettings } from "@/lib/types";
+import type { Article, SiteSettings, ContactSettings } from "@/lib/types";
 
 interface TocItem {
   id: string;
@@ -33,6 +33,7 @@ export function ArticleClient({
   initialToc,
   relatedArticles,
   settings,
+  contactSettings,
   isEn,
   serviceLinks,
 }: {
@@ -41,6 +42,7 @@ export function ArticleClient({
   initialToc: TocItem[];
   relatedArticles: ArticlePreview[];
   settings: SiteSettings;
+  contactSettings: ContactSettings | null;
   isEn: boolean;
   serviceLinks: React.ReactNode;
 }) {
@@ -369,7 +371,7 @@ export function ArticleClient({
                 </div>
 
                 <a
-                  href={`https://wa.me/${settings.whatsappServiceNumber || settings.whatsappCarNumber}`}
+                  href={contactSettings?.whatsappServiceNumber || contactSettings?.whatsappCarNumber ? `https://wa.me/${contactSettings.whatsappServiceNumber || contactSettings.whatsappCarNumber}` : "#"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black py-3 rounded-xl text-xs transition-colors shadow-md"

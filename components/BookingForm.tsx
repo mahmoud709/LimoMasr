@@ -33,7 +33,7 @@ type BookingFormProps = {
   type: ServiceType;
   serviceRefId: string;
   serviceName: string;
-  whatsappNumber: string;
+  whatsappNumber: string | null;
   price?: number;
   locale?: string;
   baseCurrency?: string;
@@ -503,7 +503,7 @@ function BookingFormContent({
 
         if (bookingSource === "whatsapp") {
           trackWhatsappClick();
-          window.open(buildWhatsappUrl(whatsappNumber, message), "_blank", "noopener,noreferrer");
+          if (whatsappNumber) window.open(buildWhatsappUrl(whatsappNumber, message), "_blank", "noopener,noreferrer");
         }
         setBookingSuccess(true);
       }
@@ -1440,7 +1440,7 @@ function BookingFormContent({
         <button
           type="submit"
           onClick={() => setBookingSource("whatsapp")}
-          disabled={saving}
+          disabled={saving || !whatsappNumber}
           className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#25d366]/40 hover:border-[#25d366] bg-[#25d366]/5 hover:bg-[#25d366] text-[#25d366] hover:text-white px-6 py-3.5 text-sm font-black tracking-wide transition-all duration-300 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-60 cursor-pointer"
         >
           <FaWhatsapp className="w-4 h-4 shrink-0" />

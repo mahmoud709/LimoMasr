@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PublicLayout } from "@/components/PublicLayout";
-import { getSiteSettings } from "@/lib/data";
+import { ServiceInfoSections } from "@/components/ServiceInfoSections";
+import { getSiteSettings, getContactSettings } from "@/lib/data";
 import { withLang } from "@/lib/i18n";
 import { seoLocale, serviceMetadata, type SeoProps } from "@/lib/seo";
 import { serviceGraph } from "@/lib/structured-data";
 export const dynamic = "force-dynamic";
 export const generateMetadata = serviceMetadata("/private-tours");
 export default async function PrivateToursPage(props: SeoProps) {
-  const [locale, settings] = await Promise.all([seoLocale(props), getSiteSettings()]);
+  const [locale, settings, contact] = await Promise.all([seoLocale(props), getSiteSettings(), getContactSettings()]);
   const en = locale === "en";
   const title = en ? "Private trips in Egypt" : "رحلات سياحية خاصة في مصر";
   const description = en ? "Discuss a private trip itinerary and duration with Limo Egypt." : "تواصل مع ليمو مصر لمناقشة وجهة الرحلة ومدتها وتفاصيل العرض.";
@@ -24,6 +25,7 @@ export default async function PrivateToursPage(props: SeoProps) {
         <p className="mt-6 leading-8">{en ? "The company can discuss other destinations based on your request. Availability, programme, duration, price and what is included are agreed directly with the team; do not assume tickets, guides or accommodation are included." : "يمكن مناقشة وجهات أخرى حسب طلبك. يتم الاتفاق مع الفريق على التوافر والبرنامج والمدة والسعر وما يشمله العرض؛ لا تفترض شمول التذاكر أو المرشد أو الإقامة."}</p>
         <Link href={withLang("/contact", locale)} className="mt-6 inline-flex rounded-xl bg-[#1a2b3c] px-6 py-3 font-bold text-white">{en ? "Discuss your trip" : "تواصل لترتيب رحلتك"}</Link>
       </section>
+      <ServiceInfoSections kind="private-tours" locale={locale} contact={contact} />
       <nav aria-label={en ? "Related services" : "خدمات مرتبطة"} className="mt-8 flex flex-wrap gap-5"><Link className="underline" href={withLang("/car-with-driver", locale)}>{en ? "Car with driver" : "سيارة بسائق"}</Link><Link className="underline" href={withLang("/hotels", locale)}>{en ? "Hotels" : "الفنادق"}</Link><Link className="underline" href={withLang("/blog", locale)}>{en ? "Travel guides" : "أدلة السفر"}</Link></nav>
     </main>
   </PublicLayout>;

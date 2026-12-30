@@ -3,8 +3,8 @@ import { faqGraph, serviceGraph } from "@/lib/structured-data";
 import Link from "next/link";
 import { serviceContent } from "@/lib/service-content";
 import { withLang } from "@/lib/i18n";
-import { buildWhatsappUrl, serviceWhatsappNumber } from "@/lib/utils";
-import type { Locale, ServiceType, SiteSettings } from "@/lib/types";
+import { buildWhatsappUrl } from "@/lib/utils";
+import type { ContactSettings, Locale, ServiceType, SiteSettings } from "@/lib/types";
 
 const services: { type: ServiceType; path: string; ar: string; en: string }[] = [
   { type: "car", path: "/cars", ar: "حجز سيارات وليموزين", en: "Cars and limousines" },
@@ -14,10 +14,10 @@ const services: { type: ServiceType; path: string; ar: string; en: string }[] = 
   { type: "flight", path: "/flights", ar: "حجز طيران", en: "Flight booking" },
 ];
 
-export function ServiceBookingGuide({ type, locale, settings }: { type: ServiceType; locale: Locale; settings: SiteSettings }) {
+export function ServiceBookingGuide({ type, locale, settings, contact }: { type: ServiceType; locale: Locale; settings: SiteSettings; contact: ContactSettings | null }) {
   const content = serviceContent[type][locale];
   const en = locale === "en";
-  const phone = serviceWhatsappNumber(type, settings);
+  const phone = contact ? (type === "car" ? contact.whatsappCarNumber : contact.whatsappServiceNumber) : null;
   const service = services.find(item => item.type === type)!;
   return (
     <section aria-labelledby={`guide-${type}`} className="mx-auto w-full max-w-7xl px-6 md:px-8 py-16 text-[#1a2b3c]">
@@ -41,7 +41,7 @@ export function ServiceBookingGuide({ type, locale, settings }: { type: ServiceT
           <ul className="list-disc ps-6 space-y-3 leading-7">
             {content.checklist.map(item => <li key={item}>{item}</li>)}
           </ul>
-          {phone && <a className="inline-flex mt-6 rounded-xl bg-[#1a2b3c] text-white px-6 py-3 font-bold focus-visible:outline-2 focus-visible:outline-offset-4" href={buildWhatsappUrl(phone, en ? `Hello Limo Egypt, I would like to ask about ${service.en}.` : `مرحبًا ليمو مصر، أريد الاستفسار عن ${service.ar}.`)} target="_blank" rel="noreferrer">{en ? "Ask about this service on WhatsApp" : "استفسر عن الخدمة عبر واتساب"}</a>}
+          {phone ? <a className="inline-flex mt-6 rounded-xl bg-[#1a2b3c] text-white px-6 py-3 font-bold focus-visible:outline-2 focus-visible:outline-offset-4" href={buildWhatsappUrl(phone, en ? `Hello Limo Egypt, I would like to ask about ${service.en}.` : `مرحبًا ليمو مصر، أريد الاستفسار عن ${service.ar}.`)} target="_blank" rel="noreferrer">{en ? "Ask about this service on WhatsApp" : "استفسر عن الخدمة عبر واتساب"}</a> : <span className="inline-flex mt-6 rounded-xl border border-[#1a2b3c]/20 px-6 py-3 font-bold">{en ? "Contact temporarily unavailable" : "\u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u062d\u0627\u0644\u064a\u064b\u0627"}</span>}
         </div>
         <div>
           <h3 className="text-xl font-bold mb-4">{en ? "Booking questions" : "أسئلة مهمة قبل الحجز"}</h3>

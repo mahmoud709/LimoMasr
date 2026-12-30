@@ -34,7 +34,7 @@ export function CinematicBackground({ images = DEFAULT_IMAGES }: CinematicBackgr
         >
           <img
             src={src}
-            alt="Luxury Hotel"
+            alt="Limo Egypt"
             className="w-full h-full object-cover object-center transform scale-105"
             style={{
               animation: index === currentIndex ? "slowZoom 10s linear forwards" : "none"

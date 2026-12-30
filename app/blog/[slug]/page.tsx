@@ -8,7 +8,7 @@ import { prepareArticleHtml } from "@/lib/sanitize";
 import { PublicLayout } from "@/components/PublicLayout";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
-import { getSiteSettings, getArticles, getArticleBySlug } from "@/lib/data";
+import { getSiteSettings, getContactSettings, getArticles, getArticleBySlug } from "@/lib/data";
 import { formatArticleDate, formatArticleReadTime } from "@/lib/utils";
 import { ArticleServiceLinks } from "@/components/ArticleServiceLinks";
 import { ArticleClient } from "@/components/ArticleClient";
@@ -41,10 +41,11 @@ export default async function ArticlePage({
   params: Promise<{ slug: string }>;
   searchParams?: Promise<{ __locale?: string }>;
 }) {
-  const [{ slug }, searchParamsResolved, settings, allArticles] = await Promise.all([
+  const [{ slug }, searchParamsResolved, settings, contact, allArticles] = await Promise.all([
     params,
     searchParams ?? Promise.resolve<{ __locale?: string }>({}),
     getSiteSettings(),
+    getContactSettings(),
     getArticles(true, false)
   ]);
 
@@ -89,6 +90,7 @@ export default async function ArticlePage({
         initialToc={prepared.toc}
         relatedArticles={relatedArticles}
         settings={settings}
+        contactSettings={contact}
         isEn={isEn}
       />
     </PublicLayout>

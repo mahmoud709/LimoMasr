@@ -2,7 +2,8 @@ import Link from "next/link";
 import { CorporateSection } from "@/components/CorporateSection";
 import { JsonLd } from "@/components/JsonLd";
 import { PublicLayout } from "@/components/PublicLayout";
-import { getSiteSettings } from "@/lib/data";
+import { ServiceInfoSections } from "@/components/ServiceInfoSections";
+import { getSiteSettings, getContactSettings } from "@/lib/data";
 import { withLang } from "@/lib/i18n";
 import { serviceGraph } from "@/lib/structured-data";
 import { serviceMetadata, seoLocale, type SeoProps } from "@/lib/seo";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const generateMetadata = serviceMetadata("/business-travel");
 
 export default async function BusinessTravelPage(props: SeoProps) {
-  const [locale, settings] = await Promise.all([seoLocale(props), getSiteSettings()]);
+  const [locale, settings, contact] = await Promise.all([seoLocale(props), getSiteSettings(), getContactSettings()]);
   const isEn = locale === "en";
   const title = isEn ? "Corporate & Conference Transportation in Egypt" : "خدمات الشركات والمؤتمرات في مصر";
   const description = isEn
@@ -32,6 +33,7 @@ export default async function BusinessTravelPage(props: SeoProps) {
           <p className="max-w-3xl text-base leading-8 text-[#1a2b3c]/75 md:text-lg">{description}</p>
         </header>
         <CorporateSection locale={locale} />
+        <ServiceInfoSections kind="business-travel" locale={locale} contact={contact} />
         <div className="mx-auto mt-10 max-w-3xl text-center">
           <Link href={withLang("/contact", locale)} className="inline-flex rounded-xl bg-[#1a2b3c] px-6 py-3 font-bold text-white hover:bg-[#d0a755] hover:text-[#1a2b3c]">
             {isEn ? "Contact the team about a company request" : "تواصل مع الفريق لطلب خدمة للشركات"}

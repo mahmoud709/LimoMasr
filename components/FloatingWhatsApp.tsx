@@ -14,7 +14,7 @@ import {
 } from "react-icons/fa";
 
 interface FloatingWhatsAppProps {
-  phone: string;
+  phone: string | null;
   socialLinks?: Record<string, string>;
   locale?: string;
 }
@@ -22,9 +22,9 @@ interface FloatingWhatsAppProps {
 export function FloatingWhatsApp({ phone, socialLinks = {}, locale = "ar" }: FloatingWhatsAppProps) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const whatsappUrl = `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(
+  const whatsappUrl = phone ? `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(
     locale === "en" ? "Hello Limo Egypt, I want to ask about booking." : "مرحبًا ليمو مصر، أريد الاستفسار عن الحجز."
-  )}`;
+  )}` : null;
 
   // Define social menu items
   const menuItems = [
@@ -33,14 +33,14 @@ export function FloatingWhatsApp({ phone, socialLinks = {}, locale = "ar" }: Flo
       name: locale === "en" ? "WhatsApp" : "واتساب",
       icon: <FaWhatsapp className="w-5 h-5 text-white" />,
       color: "bg-[#25D366] shadow-[#25D366]/30",
-      href: whatsappUrl,
+      href: whatsappUrl || "#",
     },
     {
       id: "phone",
       name: locale === "en" ? "Call Us" : "اتصل بنا",
       icon: <FaPhoneAlt className="w-4 h-4 text-white" />,
       color: "bg-[#1a2b3c] border border-[#d0a755]/50 shadow-black/20",
-      href: `tel:${phone}`,
+      href: phone ? `tel:${phone}` : "#",
     },
     {
       id: "telegram",

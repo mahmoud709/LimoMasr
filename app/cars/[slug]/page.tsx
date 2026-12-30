@@ -6,7 +6,7 @@ import { FiTag } from "react-icons/fi";
 import { notFound } from "next/navigation";
 import { BookingForm } from "@/components/BookingForm";
 import { PublicLayout } from "@/components/PublicLayout";
-import { getCars, getSiteSettings } from "@/lib/data";
+import { getCars, getSiteSettings, getContactSettings } from "@/lib/data";
 import { formatCurrency, priceUnitLabel } from "@/lib/utils";
 import { cookies } from "next/headers";
 import type { Locale } from "@/lib/types";
@@ -43,10 +43,11 @@ export default async function CarDetailsPage({
   params: Promise<{ slug: string }>;
   searchParams?: Promise<{ __locale?: string }>;
 }) {
-  const [{ slug: rawSlug }, searchParamsResolved, settings, cars] = await Promise.all([
+  const [{ slug: rawSlug }, searchParamsResolved, settings, contact, cars] = await Promise.all([
     params,
     searchParams ?? Promise.resolve<{ __locale?: string }>({}),
     getSiteSettings(),
+    getContactSettings(),
     getCars()
   ]);
 
@@ -267,7 +268,7 @@ export default async function CarDetailsPage({
                     </p>
                   </div>
                   <a
-                    href={`https://wa.me/${settings.whatsappCarNumber}`}
+                    href={contact?.whatsappCarNumber ? `https://wa.me/${contact.whatsappCarNumber}` : "#"}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white font-black py-3.5 rounded-xl hover:bg-[#1ebe5d] transition-colors shadow-md"
@@ -287,7 +288,7 @@ export default async function CarDetailsPage({
                   type="car"
                   serviceRefId={car.id}
                   serviceName={car.categoryName}
-                  whatsappNumber={settings.whatsappCarNumber}
+                  whatsappNumber={contact?.whatsappCarNumber ?? null}
                   price={car.price}
                   locale={locale}
                   baseCurrency="USD"

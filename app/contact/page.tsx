@@ -2,7 +2,7 @@ import { serviceMetadata } from "@/lib/seo";
 export const generateMetadata = serviceMetadata("/contact");
 import { PublicLayout } from "@/components/PublicLayout";
 import { ContactForm } from "@/components/ContactForm";
-import { getSiteSettings } from "@/lib/data";
+import { getSiteSettings, getContactSettings } from "@/lib/data";
 import {
   FaMapMarkerAlt,
   FaCar,
@@ -33,7 +33,7 @@ export default async function ContactPage({
   const searchParamsResolved: ContactSearchParams =
     await (searchParams ?? Promise.resolve<ContactSearchParams>({}));
 
-  const settings = await getSiteSettings();
+  const [settings, contact] = await Promise.all([getSiteSettings(), getContactSettings()]);
 
   const cookieStore = await cookies();
 
@@ -89,6 +89,8 @@ export default async function ContactPage({
           </div>
         </section>
 
+        <section className="mx-auto max-w-[1400px] px-6 md:px-8 pt-12" dir={locale === "en" ? "ltr" : "rtl"}><h2 className="text-2xl md:text-3xl font-black text-[#1a2b3c]">{locale === "en" ? "Before you contact us" : "\u0642\u0628\u0644 \u0623\u0646 \u062a\u062a\u0648\u0627\u0635\u0644"}</h2><p className="mt-4 leading-8 text-[#1a2b3c]/75">{locale === "en" ? "Prepare your travel details so the team can understand the request clearly and discuss the suitable arrangement with you." : "\u062c\u0647\u0632 \u062a\u0641\u0627\u0635\u064a\u0644 \u0631\u062d\u0644\u062a\u0643 \u062d\u062a\u0649 \u064a\u0641\u0647\u0645 \u0627\u0644\u0641\u0631\u064a\u0642 \u0637\u0644\u0628\u0643 \u0628\u0648\u0636\u0648\u062d."}</p><ul className="mt-5 grid gap-3 md:grid-cols-3 list-disc ps-6"><li>{locale === "en" ? "Your travel dates" : "\u062a\u0648\u0627\u0631\u064a\u062e \u0627\u0644\u0631\u062d\u0644\u0629"}</li><li>{locale === "en" ? "The route or city" : "\u0627\u0644\u0645\u0633\u0627\u0631 \u0623\u0648 \u0627\u0644\u0645\u062f\u064a\u0646\u0629"}</li><li>{locale === "en" ? "Number of passengers" : "\u0639\u062f\u062f \u0627\u0644\u0645\u0633\u0627\u0641\u0631\u064a\u0646"}</li></ul></section>
+
         {/* Contact Section */}
         <section className="mx-auto max-w-[1400px] px-6 md:px-8 py-16 md:py-24">
           <div className="grid gap-8 lg:grid-cols-2 animate-reveal-2">
@@ -117,7 +119,7 @@ export default async function ContactPage({
                   </span>
 
                   <p className="font-medium text-lg text-white/90 leading-relaxed">
-                    {content.address}
+                    {contact?.address || "\u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u062d\u0627\u0644\u064a\u064b\u0627"}
                   </p>
                 </div>
               </div>
@@ -165,16 +167,13 @@ export default async function ContactPage({
                       dir="ltr"
                       className="font-bold text-left text-2xl font-outfit text-white tracking-widest"
                     >
-                      {settings.whatsappCarNumber}
+                      {contact?.whatsappCarNumber || "\u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u062d\u0627\u0644\u064a\u064b\u0627"}
                     </p>
                   </div>
                 </div>
 
                 <a
-                  href={buildWhatsappUrl(
-                    settings.whatsappCarNumber,
-                    ""
-                  )}
+                  href={contact?.whatsappCarNumber ? buildWhatsappUrl(contact.whatsappCarNumber, "") : "#"}
                   target="_blank"
                   rel="noreferrer"
                   className="w-full md:w-auto flex items-center justify-center gap-3 bg-white/10 border border-white/20 text-white px-6 py-3.5 rounded-xl font-bold hover:bg-[#d0a755] hover:text-[#1a2b3c] hover:border-[#d0a755] hover:shadow-[0_10px_20px_rgba(208,167,85,0.2)] hover:-translate-y-1 transition-all"
@@ -202,16 +201,13 @@ export default async function ContactPage({
                       dir="ltr"
                       className="font-bold text-left text-2xl font-outfit text-white tracking-widest"
                     >
-                      {settings.whatsappServiceNumber}
+                      {contact?.whatsappServiceNumber || "\u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u062d\u0627\u0644\u064a\u064b\u0627"}
                     </p>
                   </div>
                 </div>
 
                 <a
-                  href={buildWhatsappUrl(
-                    settings.whatsappServiceNumber,
-                    ""
-                  )}
+                  href={contact?.whatsappServiceNumber ? buildWhatsappUrl(contact.whatsappServiceNumber, "") : "#"}
                   target="_blank"
                   rel="noreferrer"
                   className="w-full md:w-auto flex items-center justify-center gap-3 bg-white/10 border border-white/20 text-white px-6 py-3.5 rounded-xl font-bold hover:bg-[#d0a755] hover:text-[#1a2b3c] hover:border-[#d0a755] hover:shadow-[0_10px_20px_rgba(208,167,85,0.2)] hover:-translate-y-1 transition-all"
@@ -235,37 +231,37 @@ export default async function ContactPage({
                       icon: (
                         <FaYoutube className="w-5 h-5 md:w-6 md:h-6 group-hover:scale-110 transition-transform" />
                       ),
-                      url: settings.socialLinks?.youtube || "#",
+                      url: contact?.socialLinks?.youtube || "#",
                     },
                     {
                       icon: (
                         <FaLinkedinIn className="w-5 h-5 md:w-6 md:h-6 group-hover:scale-110 transition-transform" />
                       ),
-                      url: settings.socialLinks?.linkedin || "#",
+                      url: contact?.socialLinks?.linkedin || "#",
                     },
                     {
                       icon: (
                         <FaTiktok className="w-5 h-5 md:w-6 md:h-6 group-hover:scale-110 transition-transform" />
                       ),
-                      url: settings.socialLinks?.tiktok || "#",
+                      url: contact?.socialLinks?.tiktok || "#",
                     },
                     {
                       icon: (
                         <FaInstagram className="w-5 h-5 md:w-6 md:h-6 group-hover:scale-110 transition-transform" />
                       ),
-                      url: settings.socialLinks?.instagram || "#",
+                      url: contact?.socialLinks?.instagram || "#",
                     },
                     {
                       icon: (
                         <FaFacebookF className="w-5 h-5 md:w-6 md:h-6 group-hover:scale-110 transition-transform" />
                       ),
-                      url: settings.socialLinks?.facebook || "#",
+                      url: contact?.socialLinks?.facebook || "#",
                     },
                     {
                       icon: (
                         <FaWhatsapp className="w-5 h-5 md:w-6 md:h-6 group-hover:scale-110 transition-transform" />
                       ),
-                      url: settings.socialLinks?.whatsapp || "#",
+                      url: contact?.socialLinks?.whatsapp || "#",
                     },
                   ].map((social, idx) => (
                     <a

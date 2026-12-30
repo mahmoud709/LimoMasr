@@ -4,7 +4,7 @@ export const generateMetadata = serviceMetadata("/cars");
 
 import { PublicLayout } from "@/components/PublicLayout";
 import { CarsClient } from "./CarsClient";
-import { getCars, getSiteSettings } from "@/lib/data";
+import { getCars, getSiteSettings, getContactSettings } from "@/lib/data";
 
 import type { Locale } from "@/lib/types";
 import { cookies } from "next/headers";
@@ -12,9 +12,10 @@ import { cookies } from "next/headers";
 export const dynamic = "force-dynamic";
 
 export default async function CarsPage({ searchParams }: { searchParams?: Promise<{ __locale?: string }> }) {
-  const [searchParamsResolved, settings, cars] = await Promise.all([
+  const [searchParamsResolved, settings, contact, cars] = await Promise.all([
     searchParams ?? Promise.resolve<{ __locale?: string }>({}),
     getSiteSettings(),
+    getContactSettings(),
     getCars()
   ]);
   
@@ -41,7 +42,7 @@ export default async function CarsPage({ searchParams }: { searchParams?: Promis
           </div>
           
           <CarsClient cars={cars} locale={locale} currency={cookieCurrency} exchangeRate={exchangeRate} />
-<ServiceBookingGuide type="car" locale={locale} settings={settings} />
+<ServiceBookingGuide type="car" locale={locale} settings={settings} contact={contact} />
           
         </div>
       </div>

@@ -3,12 +3,12 @@ import { BookingForm } from "./BookingForm";
 import { PublicLayout } from "./PublicLayout";
 import { JsonLd } from "./JsonLd";
 import { airportServices, airportCopy, type AirportKey } from "@/lib/airport-services";
-import { getSiteSettings } from "@/lib/data";
+import { getSiteSettings, getContactSettings } from "@/lib/data";
 import { seoLocale, type SeoProps } from "@/lib/seo";
 import { withLang } from "@/lib/i18n";
 import { faqGraph, serviceGraph } from "@/lib/structured-data";
 export async function AirportTransferPage({ airportKey, ...props }: SeoProps & { airportKey: AirportKey }) {
-  const [locale, settings] = await Promise.all([seoLocale(props), getSiteSettings()]);
+  const [locale, settings, contact] = await Promise.all([seoLocale(props), getSiteSettings(), getContactSettings()]);
   const airport = airportServices[airportKey], copy = airportCopy(airportKey, locale);
   const en = locale === "en";
   return <PublicLayout settings={settings} locale={locale} whatsappType="car">
@@ -35,7 +35,7 @@ export async function AirportTransferPage({ airportKey, ...props }: SeoProps & {
             <Link href={withLang("/contact", locale)}>{en ? "Contact the team" : "تواصل مع الفريق"}</Link>
           </nav>
         </section>
-        <BookingForm airportTransfer={{ code: airport.code, name: airport.names[locale] }} type="car" serviceRefId={"airport-transfer-" + airport.code} serviceName={copy.title} whatsappNumber={settings.whatsappCarNumber} locale={locale} />
+        <BookingForm airportTransfer={{ code: airport.code, name: airport.names[locale] }} type="car" serviceRefId={"airport-transfer-" + airport.code} serviceName={copy.title} whatsappNumber={contact?.whatsappCarNumber ?? null} locale={locale} />
       </div>
     </main>
   </PublicLayout>;

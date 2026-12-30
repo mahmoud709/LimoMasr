@@ -4,7 +4,7 @@ export const generateMetadata = serviceMetadata("/flights");
 import { BookingForm } from "@/components/BookingForm";
 import { PublicLayout } from "@/components/PublicLayout";
 import { SectionHeader } from "@/components/SectionHeader";
-import { getSiteSettings, getFlights } from "@/lib/data";
+import { getSiteSettings, getContactSettings, getFlights } from "@/lib/data";
 import { CinematicBackground } from "@/components/CinematicBackground";
 import { FlightCarousel } from "@/components/FlightCarousel";
 import { AirlineMarquee } from "@/components/AirlineMarquee";
@@ -14,9 +14,10 @@ import type { Locale } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export default async function FlightsPage({ searchParams }: { searchParams?: Promise<{ __locale?: string }> }) {
-  const [searchParamsResolved, settings, flights] = await Promise.all([
+  const [searchParamsResolved, settings, contact, flights] = await Promise.all([
     searchParams ?? Promise.resolve<{ __locale?: string }>({}),
     getSiteSettings(),
+    getContactSettings(),
     getFlights()
   ]);
   const cookieStore = await cookies();
@@ -29,10 +30,10 @@ export default async function FlightsPage({ searchParams }: { searchParams?: Pro
     <PublicLayout settings={settings} whatsappType="flight" locale={locale}>
       <main className="mx-auto w-full relative z-10 flex flex-col pt-32 pb-8">
         <div className="animate-reveal-1 px-8 max-w-7xl mx-auto w-full">
-          <SectionHeader as="h1" 
-            eyebrow={locale === "en" ? "Flight Booking" : "حجز طيران"} 
-            title={locale === "en" ? "Flight Booking & Travel Quotes" : "حجز طيران وطلب عروض رحلات"} 
-            text={locale === "en" ? "We provide you with the best flight ticket offers to travel in comfort to your favorite destinations at the best prices." : "نوفر لك أفضل عروض تذاكر الطيران، لتسافر براحة تامة إلى وجهتك المفضلة بأفضل الأسعار."} 
+          <SectionHeader as="h1"
+            eyebrow={locale === "en" ? "Flight Booking" : "حجز طيران"}
+            title={locale === "en" ? "Flight Booking & Travel Quotes" : "حجز طيران وطلب عروض رحلات"}
+            text={locale === "en" ? "We provide you with the best flight ticket offers to travel in comfort to your favorite destinations at the best prices." : "نوفر لك أفضل عروض تذاكر الطيران، لتسافر براحة تامة إلى وجهتك المفضلة بأفضل الأسعار."}
           />
         </div>
 
@@ -46,7 +47,7 @@ export default async function FlightsPage({ searchParams }: { searchParams?: Pro
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </span>
-                
+
                 <h2 className="text-3xl md:text-5xl font-black text-white leading-[1.3] mb-6 drop-shadow-lg rtl:text-right ltr:text-left">
                   {locale === "en" ? (
                     <>Book Your Next Journey with <span className="text-transparent bg-clip-text bg-gradient-to-l from-[#d0a755] to-[#f4d58d]">Limo Egypt</span></>
@@ -54,10 +55,10 @@ export default async function FlightsPage({ searchParams }: { searchParams?: Pro
                     <>احجز رحلتك القادمة مع <span className="text-transparent bg-clip-text bg-gradient-to-l from-[#d0a755] to-[#f4d58d]">ليمو مصر</span></>
                   )}
                 </h2>
-                
+
                 <div className="space-y-6 text-white/90 font-medium leading-relaxed text-lg rtl:text-right ltr:text-left">
                   <p className="drop-shadow-md">
-                    {locale === "en" 
+                    {locale === "en"
                       ? "We care about the finest details of your journey. Whether you are traveling for business or leisure, we provide you with a professional and fast flight booking experience that fits all budgets."
                       : "نحن نهتم بأدق تفاصيل رحلتك، سواء كنت تسافر للعمل أو السياحة، نقدم لك تجربة حجز طيران احترافية وسريعة تناسب جميع ميزانياتك."}
                   </p>
@@ -88,13 +89,13 @@ export default async function FlightsPage({ searchParams }: { searchParams?: Pro
               </div>
             </div>
           </section>
-          
+
           <div className="h-fit sticky top-32">
-            <BookingForm 
-              type="flight" 
-              serviceRefId="flight-request" 
-              serviceName={locale === "en" ? "Flight Booking Request" : "طلب حجز طيران"} 
-              whatsappNumber={settings.whatsappServiceNumber} 
+            <BookingForm
+              type="flight"
+              serviceRefId="flight-request"
+              serviceName={locale === "en" ? "Flight Booking Request" : "طلب حجز طيران"}
+              whatsappNumber={contact?.whatsappServiceNumber ?? null}
               locale={locale}
               currency={currency}
               exchangeRate={exchangeRate}
@@ -114,7 +115,7 @@ export default async function FlightsPage({ searchParams }: { searchParams?: Pro
         <div className="mb-12">
           <AirlineMarquee locale={locale} />
         </div>
-      <ServiceBookingGuide type="flight" locale={locale} settings={settings} />
+      <ServiceBookingGuide type="flight" locale={locale} settings={settings} contact={contact} />
       </main>
     </PublicLayout>
   );

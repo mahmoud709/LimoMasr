@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { PublicLayout } from "@/components/PublicLayout";
+import { ServiceInfoSections } from "@/components/ServiceInfoSections";
 import { JsonLd } from "@/components/JsonLd";
-import { getSiteSettings } from "@/lib/data";
+import { getSiteSettings, getContactSettings } from "@/lib/data";
 import { airportServices } from "@/lib/airport-services";
 import { breadcrumbs } from "@/lib/structured-data";
 import { withLang } from "@/lib/i18n";
@@ -9,7 +10,7 @@ import { serviceMetadata, seoLocale, type SeoProps } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 export const generateMetadata = serviceMetadata("/airports");
 export default async function AirportsPage(props: SeoProps) {
-  const [locale, settings] = await Promise.all([seoLocale(props), getSiteSettings()]);
+  const [locale, settings, contact] = await Promise.all([seoLocale(props), getSiteSettings(), getContactSettings()]);
   const en = locale === "en";
   return <PublicLayout settings={settings} locale={locale} whatsappType="car">
     <JsonLd nodes={[breadcrumbs(locale, [{ path: "/airports", name: en ? "Airports" : "المطارات" }])]} />
@@ -28,6 +29,7 @@ export default async function AirportsPage(props: SeoProps) {
           <span className="inline-block mt-4 underline">{en ? "View transfer details" : "عرض تفاصيل النقل"}</span>
         </Link>)}</div>
       </section>
+      <ServiceInfoSections kind="airports" locale={locale} contact={contact} />
       <p className="mt-8 leading-8">{en ? "Confirm availability, pricing and arrangements with the team before your trip. Fast Track is available only at Cairo International Airport; ask the team about its packages." : "راجع التوافر والسعر وترتيبات النقل مع الفريق قبل رحلتك. فاست تراك متاحة حصريًا في مطار القاهرة الدولي؛ استفسر من الفريق عن الباقات."}</p>
     </main>
   </PublicLayout>;

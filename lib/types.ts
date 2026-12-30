@@ -240,6 +240,8 @@ export type SiteSettings = {
   translations?: Partial<Record<Locale, SiteTranslation>>;
 };
 
+export type ContactSettings = Pick<SiteSettings, "whatsappCarNumber" | "whatsappServiceNumber" | "address" | "socialLinks">;
+
 export type ContactMessage = {
   id: string;
   name: string;

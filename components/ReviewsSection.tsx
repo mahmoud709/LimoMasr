@@ -66,7 +66,7 @@ export function ReviewsSection({ locale, initialReviews }: { locale: Locale; ini
                       <span className="text-xs text-[#1a2b3c]/65 font-medium whitespace-nowrap">{formattedDate}</span>
                     </div>
                     
-                    <h4 className="font-bold text-[#1a2b3c] text-lg mb-2 truncate">{review.name}</h4>
+                    <h4 className={`font-bold text-[#1a2b3c] text-lg mb-2 truncate ${reviewDirection === "ltr" ? "text-left" : "text-right"}`}>{review.name}</h4>
                     
                     <div className="flex gap-1 mb-4">
                       {[...Array(5)].map((_, i) => (
@@ -74,7 +74,7 @@ export function ReviewsSection({ locale, initialReviews }: { locale: Locale; ini
                       ))}
                     </div>
                     
-                    <p className="text-sm text-[#1a2b3c]/70 leading-relaxed line-clamp-4 flex-1 font-light">
+                    <p className={`text-sm text-[#1a2b3c]/70 leading-relaxed line-clamp-4 flex-1 font-light ${reviewDirection === "ltr" ? "text-left" : "text-right"}`}>
                       {review.text}
                     </p>
                   </div>
