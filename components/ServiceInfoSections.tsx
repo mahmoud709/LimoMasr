@@ -1,168 +1,60 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { ContactSettings, Locale } from "@/lib/types";
 import { withLang } from "@/lib/i18n";
 
 type Kind = "private-tours" | "airports" | "business-travel";
-const data: Record<Locale, Record<Kind, { intro: string[]; offer: [string,string][]; faq: [string,string][]; links: [string,string][] }>> = {
+type Copy = { intro: string[]; offer: [string, string][]; faq: [string, string][]; links: [string, string][] };
+const data: Record<Locale, Record<Kind, Copy>> = {
   en: {
-    "private-tours": { intro: ["Private tours let you shape an Egypt itinerary around the places and pace you prefer. Share the destination, dates, group size and interests so the team can discuss a practical plan with you.", "Your request can include city transfers, sightseeing days and connections between destinations. Availability, duration, price and inclusions are confirmed with the team for your specific request."], offer: [["Tailored itineraries","Discuss Cairo, Giza, Alexandria, Sharm El Sheikh, Hurghada or Luxor and choose the stops that fit your trip."],["Travel with a driver","Arrange a car with driver for the movements included in your agreed plan, with pickup and drop-off details confirmed in advance."],["Flexible details","Tell us about dates, passengers and interests so the proposal reflects your actual route."]], faq: [["Which destinations can I ask about?","The listed destinations include Cairo and Giza, Alexandria, Sharm El Sheikh, Hurghada and Luxor. Other destinations can be discussed."],["Are tickets or accommodation included?","Only what is written in the agreed offer is included. Ask the team to confirm each item."],["How is the price decided?","The quote depends on dates, route, passengers and requested services."]], links:[["/car-with-driver","Car with driver"],["/hotels","Hotels"],["/contact","Contact"]] },
-    airports: { intro: ["Airport transfer service connects your arrival or departure airport with the destination you provide. Choose the airport page, then send the date, flight details and passenger information.", "The team reviews the route and service details before the arrangement is confirmed. Availability and price depend on the information in your request."], offer: [["Airport pickup","Request pickup from Cairo, Borg El Arab, Hurghada, Sharm El Sheikh or Sphinx airport, subject to confirmed service details."],["Airport drop-off","Share your departure airport and pickup point so the requested route can be reviewed clearly."],["Fast Track enquiries","Fast Track packages are available at Cairo International Airport; ask the team about the suitable package."]], faq: [["What information should I send?","Send the airport, date, flight or route details, pickup location and passenger count."],["Can I request a return transfer?","Yes, include both directions and dates in the same enquiry."],["Is Fast Track available at every airport?","The current site information lists Fast Track for Cairo International Airport only."]], links:[["/cars","Cars"],["/fast-track","Fast Track"],["/contact","Contact"]] },
-    "business-travel": { intro: ["Corporate and conference transportation helps companies coordinate movements for teams, delegates and events in Egypt. Share the itinerary, locations, dates and passenger details.", "The team can review company transfers, delegation movements, conference logistics and day tours. Every route, availability detail and price is confirmed directly before booking."], offer: [["Company transfers","Plan movements between airports, hotels, offices and event locations using the route information you provide."],["Delegation logistics","Share the event schedule and passenger groups so the required transfers can be reviewed as one request."],["Day tours","Add agreed sightseeing or city movements when they are part of the requested business plan."]], faq: [["What should a company request include?","Include dates, locations, event schedule, passenger groups and known vehicle details."],["Can the route be tailored?","Yes, the team reviews the itinerary and discusses the available arrangement."],["When is the booking confirmed?","Confirmation follows agreement on details, availability and quote."]], links:[["/cars","Cars"],["/hotel-apartments","Hotel apartments"],["/contact","Contact"]] }
+    "private-tours": {
+      intro: ["Our private tours in Egypt are planned around your interests, your schedule, and the size of your group, rather than a fixed itinerary built for everyone. We work with families, individual travelers, and small groups who want to see Egypt with a clear and flexible plan.", "We cover Cairo and Giza, Alexandria, Sharm El Sheikh, Hurghada, Aswan, Luxor, Fayoum, and any other tourist city in Egypt. A tour can last one day or several days, and it can include transport between cities and the visits you choose."],
+      offer: [["City and landmark tours", "Organized visits to historical sites, museums, and markets in tourist cities, with the order and timing set according to your preference."], ["Intercity travel", "Private transport between Cairo and Alexandria, or between coastal resort cities and Upper Egypt, with stops agreed in advance."], ["Family and group programs", "Plans that suit children and older guests, or groups of friends and colleagues."], ["Connected services", "Hotel and serviced apartment bookings, airport pickup, and, when requested, a guide or entrance tickets, as stated in your quote."]],
+      faq: [["Is the price fixed?", "No. The price depends on the destination, duration, number of travelers, vehicle type, and services you need. It appears in a written quote."], ["Are tickets, accommodation, and a guide included?", "Not automatically. These items are added only when requested, and the quote states clearly what is included."], ["What languages do you offer?", "We communicate and deliver our services in Arabic and English."], ["How can I pay?", "We agree on the payment method when we send the quote, including bank transfer, cash, or another agreed method."]],
+      links: [["/car-with-driver", "Car with driver"], ["/hotels", "Hotels"], ["/contact", "Contact"]]
+    },
+    airports: {
+      intro: ["Airport transfer means a car is waiting for you when you land, or takes you to the airport on time, so you do not have to wait for a taxi or look for transport. We provide pickup and drop-off services at Egypt's main airports and tourist cities.", "The service covers Cairo Airport, Hurghada Airport, Sharm El Sheikh Airport, Borg El Arab Airport in Alexandria, and Sphinx Airport. You can book a one-way trip, a return trip, or both."],
+      offer: [["Airport pickup", "Someone meets you from the moment you arrive and takes you to your destination. If you send your flight number, we can follow its timing."], ["Airport drop-off", "A car arrives at the time that suits your flight, taking the travel time to the airport into account."], ["Fast Track", "Services that help you complete airport procedures more quickly. Several packages are available depending on your needs."], ["Intercity transfers after landing", "If your destination is in another city, we can arrange transport between cities as part of your request."]],
+      faq: [["Do I need to give an exact arrival time?", "We prefer knowing your flight number and expected time. If your flight changes, send us the update."], ["Is waiting time included?", "That depends on the agreement and is stated in your quote because it depends on the airport, time, and destination."], ["Does the transfer include a flight ticket or accommodation?", "No. Tickets or accommodation are added only when requested, and the quote states this clearly."], ["How can I pay?", "By bank transfer, cash payment, or another method agreed on together."]],
+      links: [["/cars", "Cars"], ["/fast-track", "Fast Track"], ["/contact", "Contact"]]
+    },
+    "business-travel": {
+      intro: ["We help companies and organizations manage the travel of their employees and guests within Egypt, whether the purpose is a meeting, an exhibition, a conference, or a business visit. We start by understanding the event schedule, then arrange transport and accommodation accordingly.", "We work with small, medium, and large companies, event organizers, and official delegations in Cairo and any other city your activity requires."],
+      offer: [["Staff and guest transfers", "Private cars or group vehicles, depending on the number of people, between the airport, the hotel, and the meeting place."], ["Event transport", "Pickups from the hotel to the venue and back, timed to the schedule of each day."], ["Hotel and apartment bookings", "We help find suitable accommodation for your team based on location, budget, and length of stay."], ["Support services", "Airport reception, schedule coordination, and following up on any changes to the program."]],
+      faq: [["Can the quote be issued in the company's name?", "This can be agreed when you request the quote. Please mention it in your request."], ["Are accommodation and tickets included?", "That depends on your request. The quote lists exactly what is included and excluded."], ["Do you serve large groups?", "We arrange transport for groups of different sizes and confirm the number of vehicles after reviewing the group size."], ["How can we pay?", "By bank transfer, cash payment, or another method agreed on together."]],
+      links: [["/cars", "Cars"], ["/hotel-apartments", "Hotel apartments"], ["/contact", "Contact"]]
+    }
   },
   ar: {
-  "private-tours": {
-    "intro": [
-      "تتيح لك الرحلات السياحية الخاصة تصميم برنامج في مصر يناسب الوجهات والوقت. أرسل التواريخ وعدد المسافرين واهتماماتك.",
-      "يتم تأكيد التوافر والمدة والسعر وما يتضمنه العرض مع الفريق."
-    ],
-    "offer": [
-      [
-        "برامج حسب الطلب",
-        "نناقش الوجهات ونختار المحطات المناسبة."
-      ],
-      [
-        "سيارة بسائق",
-        "نرتب التنقلات الموجودة في البرنامج."
-      ],
-      [
-        "تفاصيل مرنة",
-        "أرسل اهتماماتك للحصول على عرض مناسب."
-      ]
-    ],
-    "faq": [
-      [
-        "ما الوجهات المتاحة?",
-        "تشمل القاهرة والجيزة والإسكندرية وشرم الشيخ والغردقة والأقصر."
-      ],
-      [
-        "هل تشمل التذاكر أو الإقامة?",
-        "يشمل العرض فقط ما يتم الاتفاق عليه."
-      ],
-      [
-        "كيف يحدد السعر?",
-        "يعتمد العرض على التواريخ والمسار وعدد المسافرين."
-      ]
-    ],
-    "links": [
-      [
-        "/car-with-driver",
-        "سيارة بسائق"
-      ],
-      [
-        "/hotels",
-        "الفنادق"
-      ],
-      [
-        "/contact",
-        "تواصل معنا"
-      ]
-    ]
-  },
-  "airports": {
-    "intro": [
-      "تربط خدمة نقل المطار بين مطار الوصول أو المغادرة والوجهة. أرسل التاريخ وبيانات الرحلة.",
-      "يراجع الفريق المسار وتفاصيل الخدمة قبل التأكيد."
-    ],
-    "offer": [
-      [
-        "الاستقبال من المطار",
-        "اطلب استقبالا من المطار الذي تختاره."
-      ],
-      [
-        "التوصيل إلى المطار",
-        "أرسل مطار المغادرة ونقطة الانطلاق."
-      ],
-      [
-        "المسار السريع",
-        "تتوفر باقات المسار السريع في مطار القاهرة الدولي."
-      ]
-    ],
-    "faq": [
-      [
-        "ما البيانات المطلوبة?",
-        "أرسل المطار والتاريخ وبيانات الرحلة وعدد المسافرين."
-      ],
-      [
-        "هل يمكن طلب رحلة ذهاب وعودة?",
-        "نعم، أرسل الاتجاهين والتاريخين."
-      ],
-      [
-        "هل المسار السريع متاح في كل المطارات?",
-        "تذكر معلومات الموقع أنه متاح في مطار القاهرة الدولي فقط."
-      ]
-    ],
-    "links": [
-      [
-        "/cars",
-        "السيارات"
-      ],
-      [
-        "/fast-track",
-        "المسار السريع"
-      ],
-      [
-        "/contact",
-        "تواصل معنا"
-      ]
-    ]
-  },
-  "business-travel": {
-    "intro": [
-      "تساعد خدمات نقل الشركات والمؤتمرات على تنسيق تنقلات الفرق والوفود. أرسل الخط والمواقع والتواريخ.",
-      "يراجع الفريق تنقلات الشركات والوفود والمؤتمرات قبل الحجز."
-    ],
-    "offer": [
-      [
-        "تنقلات الشركات",
-        "تنظيم التنقل بين المطار والفندق والمكتب."
-      ],
-      [
-        "لوجستيات الوفود",
-        "أرسل جدول الفعالية ومجموعات المسافرين."
-      ],
-      [
-        "الرحلات اليومية",
-        "أضف الزيارات إذا كانت جزءا من خطة سفر العمل."
-      ]
-    ],
-    "faq": [
-      [
-        "ماذا يتضمن طلب الشركة?",
-        "أرسل التواريخ والمواقع وجدول الفعالية والمسافرين."
-      ],
-      [
-        "هل يمكن تعديل المسار?",
-        "نعم، يراجع الفريق الخط ويناقش الترتيب."
-      ],
-      [
-        "متى يتم تأكيد الحجز?",
-        "بعد الاتفاق على التفاصيل والتوافر والعرض."
-      ]
-    ],
-    "links": [
-      [
-        "/cars",
-        "السيارات"
-      ],
-      [
-        "/hotel-apartments",
-        "الشقق الفندقية"
-      ],
-      [
-        "/contact",
-        "تواصل معنا"
-      ]
-    ]
+    "private-tours": {
+      intro: ["الرحلات الخاصة في مصر مصممة حسب اهتماماتك ووقتك وعدد أفرادك، بدل برنامج جاهز يناسب الجميع. نعمل مع العائلات والأفراد والمجموعات الصغيرة الذين يريدون رؤية مصر بخطة واضحة ومرنة.", "نغطي القاهرة والجيزة، والإسكندرية، وشرم الشيخ، والغردقة، وأسوان، والأقصر، والفيوم، وأي مدينة سياحية أخرى داخل مصر. قد تكون الرحلة يومًا واحدًا أو عدة أيام، وتشمل النقل بين المدن والزيارات التي تختارها."],
+      offer: [["جولات المدن والمعالم", "زيارات منظمة للمواقع التاريخية والمتاحف والأسواق في المدن السياحية، مع تحديد الترتيب والوقت حسب رغبتك."], ["رحلات بين المدن", "نقل خاص بين القاهرة والإسكندرية، أو بين المدن الساحلية ومدن الصعيد، مع توقفات يتم الاتفاق عليها مسبقًا."], ["برامج للعائلات والمجموعات", "برامج تراعي الأطفال وكبار السن، أو تناسب مجموعات الأصدقاء والزملاء."], ["خدمات مرتبطة", "حجز الفنادق والشقق الفندقية، واستقبال من المطار، وقد تشمل مرشدًا أو تذاكر دخول عند طلبها، وهذا يتحدد في عرض السعر."]],
+      faq: [["هل السعر ثابت؟", "لا، لأن السعر يعتمد على المدينة والمدة وعدد الأفراد ونوع المركبة والخدمات المطلوبة. نحدد السعر بعد فهم احتياجك ويظهر في عرض مكتوب."], ["هل التذاكر والإقامة والمرشد داخلين في السعر؟", "ليس تلقائيًا. تضاف هذه البنود عند طلبها فقط، ويوضح عرض السعر بدقة ما هو مشمول."], ["ما اللغات المتاحة؟", "نتواصل ونقدم الخدمة بالعربية والإنجليزية."], ["كيف أدفع؟", "نتفق على طريقة الدفع عند إرسال عرض السعر. نقبل التحويل البنكي من داخل مصر أو من خارجها، والدفع النقدي، وطرقًا أخرى نتفق عليها."]],
+      links: [["/car-with-driver", "سيارة بسائق"], ["/hotels", "الفنادق"], ["/contact", "تواصل معنا"]]
+    },
+    airports: {
+      intro: ["خدمة نقل المطار تعني أن تجد سيارة في انتظارك عند الوصول، أو أن تصل إلى المطار في الوقت المناسب، دون انتظار تاكسي أو البحث عن وسيلة نقل. نقدم خدمة الاستقبال والتوصيل من المطارات الرئيسية والمدن السياحية في مصر.", "تشمل الخدمة مطار القاهرة، ومطار الغردقة، ومطار شرم الشيخ، ومطار برج العرب بالإسكندرية، ومطار سفنكس. يمكنك طلب رحلة ذهاب فقط، أو عودة فقط، أو الاثنين معًا."],
+      offer: [["الاستقبال من المطار", "مرافقة لك من لحظة الوصول حتى الوجهة، ويمكنك إرسال رقم الرحلة لنتابع موعد وصولها."], ["التوصيل إلى المطار", "سيارة تصل في الوقت الذي يناسب موعد رحلتك، مع مراعاة زمن الوصول إلى المطار."], ["المسار السريع (Fast Track)", "خدمات تساعدك على إنهاء إجراءات المطار بشكل أسرع، وتتوافر باقات مختلفة حسب احتياجك."], ["التنقل بين المدن بعد الوصول", "إذا كانت وجهتك في مدينة أخرى، يمكننا ترتيب النقل بين المدن ضمن طلبك."]],
+      faq: [["هل أحتاج تحديد موعد الوصول بالدقيقة؟", "نفضل معرفة رقم الرحلة والوقت المتوقع، وإذا تغير موعد الرحلة أرسل لنا التحديث."], ["هل وقت الانتظار عند الوصول داخل السعر؟", "يتحدد ذلك حسب الاتفاق ويذكر في عرض السعر، لأنه يعتمد على المطار والوقت والوجهة."], ["هل تشمل الخدمة تذكرة الطيران أو الإقامة؟", "لا، خدمة النقل لا تتضمن تذكرة الطيران. تضاف التذاكر أو الإقامة عند طلبها فقط، ويوضح العرض ذلك بدقة."], ["كيف أدفع؟", "بالتحويل البنكي من داخل مصر أو من خارجها، أو بالدفع النقدي، أو بطريقة أخرى نتفق عليها."]],
+      links: [["/cars", "السيارات"], ["/fast-track", "المسار السريع"], ["/contact", "تواصل معنا"]]
+    },
+    "business-travel": {
+      intro: ["نساعد الشركات والمؤسسات في تنظيم تنقل موظفيها وضيوفها داخل مصر، سواء كان الغرض اجتماعًا أو معرضًا أو مؤتمرًا أو زيارة عمل. نبدأ بفهم جدول الفعالية، ثم نرتب النقل والإقامة حسب الاحتياج.", "نعمل مع الشركات الصغيرة والمتوسطة والكبيرة، ومنظمي الفعاليات، والوفود الرسمية، في القاهرة وأي مدينة يحتاجها النشاط."],
+      offer: [["نقل الموظفين والضيوف", "سيارات خاصة أو مركبات للمجموعات حسب عدد الأفراد، بين المطار والفندق ومكان الاجتماع."], ["نقل الفعاليات", "ترتيب النقل من الفندق إلى مكان الحدث والعودة، في المواعيد المحددة لكل يوم."], ["حجز الفنادق والشقق", "نساعد في توفير إقامة مناسبة للفريق حسب الموقع والميزانية ومدة الزيارة."], ["خدمات مساندة", "الاستقبال في المطار، وتنسيق المواعيد، ومتابعة أي تغييرات في البرنامج."]],
+      faq: [["هل يمكن إصدار عرض السعر باسم الشركة؟", "يمكن الاتفاق على ذلك عند طلب العرض، يرجى ذكره في طلبك."], ["هل تشمل الخدمة الإقامة والتذاكر؟", "يعتمد ذلك على طلبك، ويوضح عرض السعر بدقة ما هو مشمول وما هو غير مشمول."], ["هل تخدمون المجموعات الكبيرة؟", "نرتب النقل حسب عدد الأفراد، ونحدد عدد المركبات المناسبة بعد معرفة حجم المجموعة."], ["كيف يتم الدفع؟", "بالتحويل البنكي من داخل مصر أو من خارجها، أو بالدفع النقدي، أو بطريقة أخرى يتم الاتفاق عليها."]],
+      links: [["/cars", "السيارات"], ["/hotel-apartments", "الشقق الفندقية"], ["/contact", "تواصل معنا"]]
+    }
   }
-}
 };
-export function ServiceInfoSections({ kind, locale, contact }: { kind: Kind; locale: Locale; contact: ContactSettings | null }) {
- const t=data[locale][kind], unavailable=locale==="en"?"Contact temporarily unavailable":"\u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u062d\u0627\u0644\u064a\u064b\u0627", whatsapp=contact?.whatsappCarNumber?"https://wa.me/"+contact.whatsappCarNumber.replace(/\D/g,""):null;
- return <>
-  <div className="mt-8 grid gap-5 md:grid-cols-2"><p className="leading-8">{t.intro[0]}</p><p className="leading-8">{t.intro[1]}</p></div>
-  <section className="mt-12 rounded-3xl bg-white border border-black/10 p-6 md:p-10"><h2 className="text-2xl font-bold">{locale==="en"?"What we offer":"\u0645\u0627 \u0646\u0642\u062f\u0645\u0647"}</h2><div className="mt-6 grid gap-6 md:grid-cols-3">{t.offer.map(([h,b])=><div key={h}><h3 className="text-lg font-bold">{h}</h3><p className="mt-2 leading-7">{b}</p></div>)}</div></section>
-  <section className="mt-8 rounded-3xl bg-[#1a2b3c] text-white p-6 md:p-10"><h2 className="text-2xl font-bold">{locale==="en"?"How to request":"\u0643\u064a\u0641 \u062a\u0637\u0644\u0628 \u0627\u0644\u062e\u062f\u0645\u0629"}</h2><ol className="mt-6 grid gap-4 md:grid-cols-3 list-decimal ps-6"><li>{locale==="en"?"Send your request through WhatsApp or the booking form.":"\u0623\u0631\u0633\u0644 \u0637\u0644\u0628\u0643 \u0639\u0628\u0631 \u0648\u0627\u062a\u0633\u0627\u0628 \u0623\u0648 \u0646\u0645\u0648\u0630\u062c \u0627\u0644\u062d\u062c\u0632."}</li><li>{locale==="en"?"Receive a quote tailored to your dates and details.":"\u0627\u0633\u062a\u0644\u0645 \u0639\u0631\u0636\u064b\u0627 \u064a\u0646\u0627\u0633\u0628 \u062a\u0648\u0627\u0631\u064a\u062e\u0643 \u0648\u062a\u0641\u0627\u0635\u064a\u0644\u0643."}</li><li>{locale==="en"?"Confirm the booking after reviewing the arrangement.":"\u0623\u0643\u062f \u0627\u0644\u062d\u062c\u0632 \u0628\u0639\u062f \u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u062a\u0631\u062a\u064a\u0628."}</li></ol><div className="mt-7 flex flex-wrap gap-4"><a href={whatsapp||"#"} className="rounded-xl bg-[#d0a755] text-[#1a2b3c] px-6 py-3 font-bold">{whatsapp?(locale==="en"?"Request a quote":"\u0627\u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631"):unavailable}</a>{t.links.map(([href,label])=><Link key={href} href={withLang(href,locale)} className="rounded-xl border border-white/30 px-5 py-3">{label}</Link>)}</div></section>
-  <section className="mt-8"><h2 className="text-2xl font-bold">FAQ</h2><div className="mt-5 grid gap-4 md:grid-cols-2">{t.faq.map(([q,a])=><div key={q} className="rounded-2xl bg-white border border-black/10 p-5"><h3 className="font-bold">{q}</h3><p className="mt-2 leading-7">{a}</p></div>)}</div></section>
- </>;
-}
 
+export function ServiceInfoSections({ kind, locale, contact }: { kind: Kind; locale: Locale; contact: ContactSettings | null }) {
+  const t = data[locale][kind];
+  const unavailable = locale === "en" ? "Contact temporarily unavailable" : "التواصل غير متاح حاليًا";
+  const whatsapp = contact?.whatsappCarNumber ? "https://wa.me/" + contact.whatsappCarNumber.replace(/\D/g, "") : null;
+  return <>
+    <div className="mt-8 grid gap-5 md:grid-cols-2"><p className="leading-8">{t.intro[0]}</p><p className="leading-8">{t.intro[1]}</p></div>
+    <section className="mt-12 rounded-3xl bg-white border border-black/10 p-6 md:p-10"><h2 className="text-2xl font-bold">{locale === "en" ? "What we offer" : "ما نقدمه"}</h2><div className="mt-6 grid gap-6 md:grid-cols-2">{t.offer.map(([h,b]) => <div key={h}><h3 className="text-lg font-bold">{h}</h3><p className="mt-2 leading-7">{b}</p></div>)}</div></section>
+    <section className="mt-8 rounded-3xl bg-[#1a2b3c] text-white p-6 md:p-10"><h2 className="text-2xl font-bold">{locale === "en" ? "How to request the service" : "كيف تطلب الخدمة"}</h2><ol className="mt-6 grid gap-4 md:grid-cols-3 list-decimal ps-6"><li>{locale === "en" ? "Send your request by WhatsApp or the contact form, including the city, dates, travelers, and service type." : "أرسل طلبك عبر واتساب أو نموذج التواصل، واذكر المدينة أو المدن والتواريخ وعدد المسافرين ونوع الرحلة التي تفضلها."}</li><li>{locale === "en" ? "We ask about your actual needs, interests, schedule, preferred transport, and locations." : "نسألك عن احتياجك الفعلي: الاهتمامات وعدد الأيام أو الساعات ووسيلة النقل المفضلة والمواقع التي تريد زيارتها."}</li><li>{locale === "en" ? "We send a written quote listing what is included and what is not, then confirm after your approval." : "نرسل لك عرض سعر مكتوبًا يوضح ما هو مشمول وما هو غير مشمول، وبعد موافقتك نؤكد الحجز."}</li></ol><div className="mt-7 flex flex-wrap gap-4"><a href={whatsapp || "#"} className="rounded-xl bg-[#d0a755] text-[#1a2b3c] px-6 py-3 font-bold">{whatsapp ? (locale === "en" ? "Request a quote" : "اطلب عرض سعر") : unavailable}</a>{t.links.map(([href,label]) => <Link key={href} href={withLang(href, locale)} className="rounded-xl border border-white/30 px-5 py-3">{label}</Link>)}</div></section>
+    <section className="mt-8"><h2 className="text-2xl font-bold">{locale === "en" ? "Frequently asked questions" : "الأسئلة الشائعة"}</h2><div className="mt-5 grid gap-4 md:grid-cols-2">{t.faq.map(([q,a]) => <div key={q} className="rounded-2xl bg-white border border-black/10 p-5"><h3 className="font-bold">{q}</h3><p className="mt-2 leading-7">{a}</p></div>)}</div></section>
+  </>;
+}
